@@ -9,11 +9,15 @@ artiste né en 1982 sur les bords de la rade de Toulon.
 
 ## Contenu
 
-- `index.html` — page unique (hero, carousel des 62 œuvres, catalogue filtrable,
-  séries, artiste/atelier, création sur mesure, contact)
+- `index.html` — page unique (hero, carousel des 62 œuvres, catalogue filtrable
+  avec statuts de disponibilité prudents, « Voir chez vous » avec photo du mur
+  traitée uniquement dans le navigateur, séries, artiste/atelier, galeries et
+  réassurance achat, journal d'atelier, création sur mesure avec brief guidé,
+  liste d'attente sans envoi, contact, bascule FR/EN)
 - `css/style.css` — direction éditoriale blanc cassé / bleu profond / or
-- `js/main.js` — carousel, filtres, lightbox, formulaire « message copiable »
-  (aucun envoi automatique)
+- `js/main.js` — carousel, filtres, lightbox, projection « chez vous »
+  (glisser-déplacer + échelle), journal, formulaires « message copiable »
+  (aucun envoi automatique, aucune donnée transmise), i18n FR/EN
 - `assets-data-1.js` à `assets-data-4.js` — les 87 images du site embarquées
   en base64 (data URIs), exposées via `window.ODART_IMAGES`.
   Aucun fichier image binaire : le dépôt ne contient que du texte.

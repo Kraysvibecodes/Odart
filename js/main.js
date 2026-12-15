@@ -1,12 +1,176 @@
 /* ODart — site statique, aucune dépendance.
    Les images sont embarquées en base64 dans assets-data-1.js … assets-data-4.js
-   (map window.ODART_IMAGES : clé -> data URI). */
+   (map window.ODART_IMAGES : clé -> data URI).
+   Aucune donnée du visiteur n'est transmise : photo « chez vous », brief
+   sur mesure et liste d'attente restent dans le navigateur. */
 (function () {
   "use strict";
   var IMAGES = window.ODART_IMAGES || {};
   function imgSrc(cle) { return IMAGES[cle] || ""; }
+  var langue = "fr";
 
-  /* Images statiques du HTML (hero, séries, atelier) */
+  /* ---------- Textes FR / EN ---------- */
+  var T = {
+    fr: {
+      navDefile: "Le défilé", navOeuvres: "Œuvres", navChezVous: "Chez vous", navArtiste: "L'artiste", navSurMesure: "Sur mesure",
+      heroSurTitre: "Toulon — Naples · Pop art · Street art",
+      heroAccroche: "Une ode à la vie, à la joie<br>et à la liberté.",
+      heroIntro: "Digital art, mixed art, portraits et icônes de la pop culture : des œuvres comme des partitions, où se mêlent rythme, émotion et mouvement, entre la rade de Toulon et la lumière de Naples.",
+      heroBouton1: "Voir le défilé des œuvres", heroBouton2: "Voir une œuvre chez vous",
+      heroVertical: "Né en 1982 · Rade de Toulon",
+      defileTitre: "Toute l'œuvre, en un défilé",
+      defileIntro: "Soixante-deux pièces, des premiers dessins au crayon aux grandes toiles récentes. Faites défiler, cliquez pour agrandir.",
+      catSurTitre: "Catalogue", catTitre: "Œuvres choisies",
+      catIntro: "Une sélection numérotée, façon cartels de galerie. Les prix indiqués sont ceux constatés sur Artsper / Studio Tangerine ; ils sont susceptibles d'évoluer. Pour les autres pièces, informations sur demande.",
+      fToutes: "Toutes", fPortraits: "Portraits & figures", fPop: "Pop & street", fEditions: "Éditions limitées", fObjets: "Objets & déco",
+      fDispo: "Disponibilité :", fTousStatuts: "Tous statuts",
+      statutArtsper: "Disponible sur Artsper", statutEdition: "Édition limitée", statutDemande: "Disponibilité sur demande",
+      catVide: "Aucune œuvre ne correspond à ces filtres.", prixDemande: "Prix sur demande", voirChezVous: "Voir chez vous",
+      cvSurTitre: "Projection", cvTitre: "Voir l'œuvre chez vous",
+      cvIntro: "Chargez une photo de votre mur, choisissez une œuvre, déplacez-la et réglez sa taille. Tout se passe dans votre navigateur : votre photo n'est envoyée nulle part.",
+      cvOeuvre: "Œuvre", cvPhoto: "Photo de votre mur", cvRetirer: "Retirer la photo", cvTaille: "Taille de l'œuvre",
+      cvLargeurMur: "Largeur du mur photographié (cm, pour l'échelle)",
+      cvAide: "Glissez l'œuvre sur la photo pour la placer. Sans photo, un mur neutre de démonstration est utilisé.",
+      cvEchelleConnue: function (titre, l, h, affiche) { return titre + " mesure " + l + " × " + h + " cm. À l'écran, elle occupe environ " + affiche + " cm de large sur votre mur : ajustez le curseur jusqu'à approcher " + l + " cm pour une échelle fidèle."; },
+      cvEchelleInconnue: function (titre, affiche) { return "Dimensions de " + titre + " non connues : à l'écran, elle occupe environ " + affiche + " cm de large sur votre mur (échelle indicative, à confirmer avec l'artiste)."; },
+      seriesSurTitre: "Séries", seriesTitre: "Des mondes qui se répondent",
+      serie1: "Des visages de femmes du monde entier, voilés de matière, de motifs et de fragments d'ailleurs. La série la plus contemplative d'ODart.",
+      serie2: "Scrooge en maître du monde, couronné d'or et d'ironie : une satire tendre du luxe, de l'argent et de ceux qui le thésaurisent.",
+      serie3: "Monopoly, Mickey, Donald, Basquiat, Warhol : les icônes de la pop culture passées au tamis du street art et du billet de banque.",
+      artSurTitre: "L'artiste", artTitre: "Né sur les bords de la plus belle rade d'Europe",
+      artP1: "ODart naît en <strong>1982</strong>, sur les bords de la rade de Toulon. Son pseudonyme s'impose naturellement, formé des initiales de son nom : ODart, comme une <em>ode à la vie, à la joie et à la liberté</em>.",
+      artCitation: "« Le monde est un poème sous le regard d'un enfant. »",
+      artP2: "Cette phrase résonne comme un fil conducteur dans son parcours : il aborde la création avec la curiosité et la sensibilité d'un explorateur, dans un émerveillement permanent face à un monde en perpétuelle mutation.",
+      artP3: "<strong>Autodidacte</strong>, il délaisse costumes et conventions pour plonger dans un univers qui le fascine depuis l'enfance. Porté par une passion insatiable pour le cinéma, les sports, la pop culture, la géopolitique et les voyages, il s'ouvre à toutes les formes d'expression : de la légèreté d'une esquisse à la densité d'une toile, chaque œuvre devient une partition, une musique visuelle.",
+      artP4: "Ses œuvres sont présentées par la galerie <strong>Studio Tangerine</strong> et sur <a href=\"https://www.artsper.com/fr/artistes-contemporains/france/92007/odart\" target=\"_blank\" rel=\"noopener\">Artsper</a>.",
+      atelier1: "À l'atelier, une toile en cours sur le chevalet.", atelier2: "« Dessine-moi un regard… »",
+      atelier3: "Portrait en cours, d'après modèle.", atelier4: "Dessin au trait, tenu à la main.",
+      atelier5: "Les barils, pièces de décoration.", atelier6: "Customisation : une veste peinte, portée en soirée.",
+      galSurTitre: "Galeries & plateformes", galTitre: "Où voir et acquérir ses œuvres",
+      gal1Type: "Galerie", gal1: "La galerie qui présente ODart et ses œuvres en vente.",
+      gal2Type: "Plateforme", gal2: "Sa page artiste : œuvres, prix et acquisition en ligne.",
+      gal3Type: "Plateforme", gal3: "Biographie et œuvres présentées via Studio Tangerine.",
+      expoTitre: "Expositions", expoTexte: "La liste des expositions passées et à venir sera complétée avec l'artiste.",
+      rea1Titre: "Certificat d'authenticité",
+      rea1: "À confirmer selon l'œuvre : demandez à l'artiste ou à la galerie le certificat qui accompagne la pièce avant l'acquisition.",
+      rea2Titre: "Encadrement",
+      rea2: "Certaines pièces sont présentées encadrées, d'autres prêtes à accrocher : l'encadrement éventuel est à confirmer selon l'œuvre.",
+      rea3Titre: "Livraison",
+      rea3: "Pour les ventes via Artsper, la livraison suit les conditions de la plateforme ; en direct, les modalités sont à convenir avec l'artiste ou la galerie.",
+      journalSurTitre: "Journal d'atelier", journalTitre: "Dernières pièces",
+      journalIntro: "Les publications récentes de l'artiste, de la plus récente à la plus ancienne. Cliquez pour voir le post d'origine.",
+      smSurTitre: "Création sur mesure", smTitre: "Un projet, une pièce unique",
+      smIntro: "Portrait, toile pop, customisation d'un objet ou d'un vêtement : décrivez votre idée, le site prépare un message prêt à envoyer à l'artiste via Instagram. Rien n'est transmis automatiquement.",
+      smEx1: "Customisation de vêtement — veste peinte portée en soirée",
+      smEx2: "Objets décorés — barils Hermès / Chanel",
+      smEx3: "Toiles originales — pièce en cours à l'atelier",
+      smEtape1T: "1. Échange", smEtape1: "Vous décrivez votre idée avec le brief ci-dessous, l'artiste vous répond sur la faisabilité.",
+      smEtape2T: "2. Proposition", smEtape2: "Format, technique, tarif et délai sont convenus ensemble avant de commencer.",
+      smEtape3T: "3. Création", smEtape3: "La pièce prend forme à l'atelier ; le délai exact est à confirmer avec l'artiste selon le projet.",
+      smEtape4T: "4. Livraison", smEtape4: "Remise ou expédition de la pièce terminée, modalités à convenir ensemble.",
+      smNom: "Votre nom", smNomPh: "Prénom Nom", smType: "Type de pièce",
+      smType1: "Toile originale", smType2: "Portrait", smType3: "Édition limitée",
+      smType4: "Customisation (objet, vêtement…)", smType5: "Autre projet",
+      smFormat: "Format envisagé", smFormat0: "À définir ensemble", smFormat5: "Grand format / sur mesure",
+      smTheme: "Thème", smThemePh: "Ex. portrait, pop culture, Méditerranée…",
+      smBudget: "Budget indicatif", smBudget0: "À discuter", smBudget1: "Moins de 500 €", smBudget4: "Plus de 2 000 €",
+      smDimensions: "Dimensions précises (si connues)", smIdee: "Votre idée", smIdeePh: "Couleurs, références, délai souhaité…",
+      smPreparer: "Préparer le message", smCopier: "Copier le message", smInstagram: "Ouvrir Instagram",
+      smMessagePret: "Message prêt à envoyer",
+      msgPrepare: "Message préparé : copiez-le puis envoyez-le à @odart3 sur Instagram.",
+      msgCopie: "Message copié. Il ne reste plus qu'à le coller dans Instagram.",
+      contactTitre: "Suivre & acquérir", contactArtsper: "Page artiste ODart",
+      contactNote: "Œuvres présentées par la galerie Studio Tangerine. Pour toute demande d'acquisition ou de création sur mesure, contactez l'artiste via Instagram.",
+      nlTitre: "Prévenez-moi des nouvelles œuvres",
+      nlTexte: "La liste d'attente sera activée avec l'artiste. En attendant, préparez votre demande : rien n'est transmis automatiquement, vous l'envoyez vous-même via Instagram.",
+      nlEmail: "Votre e-mail", nlBouton: "Préparer ma demande",
+      nlPrepare: "Demande préparée : copiez-la puis envoyez-la à @odart3 sur Instagram. L'inscription automatique sera activée avec l'artiste.",
+      footerLigne: "Pop art · Street art · Digital art · Mixed art — Toulon / Naples",
+      footerMention: "Maquette en attente de validation de l'artiste — photos issues de son compte Instagram public.",
+      lbLien: "Voir le post Instagram"
+    },
+    en: {
+      navDefile: "The parade", navOeuvres: "Works", navChezVous: "In your home", navArtiste: "The artist", navSurMesure: "Bespoke",
+      heroSurTitre: "Toulon — Naples · Pop art · Street art",
+      heroAccroche: "An ode to life, to joy<br>and to freedom.",
+      heroIntro: "Digital art, mixed art, portraits and pop-culture icons: works like musical scores, where rhythm, emotion and movement intertwine, between the harbour of Toulon and the light of Naples.",
+      heroBouton1: "See the parade of works", heroBouton2: "See a work in your home",
+      heroVertical: "Born in 1982 · Harbour of Toulon",
+      defileTitre: "The whole body of work, in one parade",
+      defileIntro: "Sixty-two pieces, from the first pencil drawings to the recent large canvases. Scroll through, click to enlarge.",
+      catSurTitre: "Catalogue", catTitre: "Selected works",
+      catIntro: "A numbered selection, like gallery labels. Prices shown are those seen on Artsper / Studio Tangerine and may change. For other pieces, information on request.",
+      fToutes: "All", fPortraits: "Portraits & figures", fPop: "Pop & street", fEditions: "Limited editions", fObjets: "Objects & decor",
+      fDispo: "Availability:", fTousStatuts: "All statuses",
+      statutArtsper: "Available on Artsper", statutEdition: "Limited edition", statutDemande: "Availability on request",
+      catVide: "No work matches these filters.", prixDemande: "Price on request", voirChezVous: "See it in your home",
+      cvSurTitre: "Preview", cvTitre: "See the work in your home",
+      cvIntro: "Upload a photo of your wall, choose a work, move it and adjust its size. Everything happens in your browser: your photo is never sent anywhere.",
+      cvOeuvre: "Work", cvPhoto: "Photo of your wall", cvRetirer: "Remove photo", cvTaille: "Size of the work",
+      cvLargeurMur: "Width of the photographed wall (cm, for scale)",
+      cvAide: "Drag the work over the photo to place it. Without a photo, a neutral demonstration wall is used.",
+      cvEchelleConnue: function (titre, l, h, affiche) { return titre + " measures " + l + " × " + h + " cm. On screen it spans about " + affiche + " cm on your wall: adjust the slider until it approaches " + l + " cm for a true-to-life scale."; },
+      cvEchelleInconnue: function (titre, affiche) { return "Dimensions of " + titre + " are not known: on screen it spans about " + affiche + " cm on your wall (indicative scale, to confirm with the artist)."; },
+      seriesSurTitre: "Series", seriesTitre: "Worlds that answer one another",
+      serie1: "Faces of women from all over the world, veiled in matter, patterns and fragments from elsewhere. ODart's most contemplative series.",
+      serie2: "Scrooge as master of the world, crowned in gold and irony: a tender satire of luxury, money and those who hoard it.",
+      serie3: "Monopoly, Mickey, Donald, Basquiat, Warhol: pop-culture icons filtered through street art and banknotes.",
+      artSurTitre: "The artist", artTitre: "Born on the shores of Europe's most beautiful harbour",
+      artP1: "ODart was born in <strong>1982</strong>, on the shores of the harbour of Toulon. His pseudonym came naturally, formed from the initials of his name: ODart, like an <em>ode to life, to joy and to freedom</em>.",
+      artCitation: "\u201CThe world is a poem through a child's eyes.\u201D",
+      artP2: "That line runs through his journey like a guiding thread: he approaches creation with the curiosity and sensitivity of an explorer, in permanent wonder at a world in perpetual change.",
+      artP3: "<strong>Self-taught</strong>, he left suits and conventions behind to dive into a world that has fascinated him since childhood. Driven by an insatiable passion for cinema, sport, pop culture, geopolitics and travel, he embraces every form of expression: from the lightness of a sketch to the density of a canvas, each work becomes a score, a visual music.",
+      artP4: "His works are presented by the <strong>Studio Tangerine</strong> gallery and on <a href=\"https://www.artsper.com/fr/artistes-contemporains/france/92007/odart\" target=\"_blank\" rel=\"noopener\">Artsper</a>.",
+      atelier1: "In the studio, a canvas in progress on the easel.", atelier2: "\u201CDraw me a gaze…\u201D",
+      atelier3: "Portrait in progress, from a model.", atelier4: "Line drawing, held in hand.",
+      atelier5: "The barrels, decorative pieces.", atelier6: "Customisation: a painted jacket, worn for an evening out.",
+      galSurTitre: "Galleries & platforms", galTitre: "Where to see and acquire his works",
+      gal1Type: "Gallery", gal1: "The gallery presenting ODart and his works for sale.",
+      gal2Type: "Platform", gal2: "His artist page: works, prices and online acquisition.",
+      gal3Type: "Platform", gal3: "Biography and works presented via Studio Tangerine.",
+      expoTitre: "Exhibitions", expoTexte: "The list of past and upcoming exhibitions will be completed with the artist.",
+      rea1Titre: "Certificate of authenticity",
+      rea1: "To confirm depending on the work: ask the artist or the gallery for the certificate accompanying the piece before acquiring it.",
+      rea2Titre: "Framing",
+      rea2: "Some pieces are shown framed, others ready to hang: framing is to confirm depending on the work.",
+      rea3Titre: "Delivery",
+      rea3: "For sales through Artsper, delivery follows the platform's terms; for direct sales, arrangements are to be agreed with the artist or the gallery.",
+      journalSurTitre: "Studio journal", journalTitre: "Latest pieces",
+      journalIntro: "The artist's recent posts, from newest to oldest. Click to see the original post.",
+      smSurTitre: "Bespoke creation", smTitre: "A project, a unique piece",
+      smIntro: "Portrait, pop canvas, customised object or garment: describe your idea and the site prepares a message ready to send to the artist via Instagram. Nothing is transmitted automatically.",
+      smEx1: "Garment customisation — painted jacket worn for an evening out",
+      smEx2: "Decorated objects — Hermès / Chanel barrels",
+      smEx3: "Original canvases — piece in progress in the studio",
+      smEtape1T: "1. Conversation", smEtape1: "You describe your idea with the brief below; the artist replies on feasibility.",
+      smEtape2T: "2. Proposal", smEtape2: "Format, technique, price and timing are agreed together before starting.",
+      smEtape3T: "3. Creation", smEtape3: "The piece takes shape in the studio; the exact timing is to confirm with the artist depending on the project.",
+      smEtape4T: "4. Delivery", smEtape4: "Hand-over or shipping of the finished piece, arrangements to be agreed together.",
+      smNom: "Your name", smNomPh: "First Last", smType: "Type of piece",
+      smType1: "Original canvas", smType2: "Portrait", smType3: "Limited edition",
+      smType4: "Customisation (object, garment…)", smType5: "Other project",
+      smFormat: "Envisaged format", smFormat0: "To define together", smFormat5: "Large format / bespoke",
+      smTheme: "Theme", smThemePh: "E.g. portrait, pop culture, Mediterranean…",
+      smBudget: "Indicative budget", smBudget0: "To discuss", smBudget1: "Under €500", smBudget4: "Over €2,000",
+      smDimensions: "Exact dimensions (if known)", smIdee: "Your idea", smIdeePh: "Colours, references, desired timing…",
+      smPreparer: "Prepare the message", smCopier: "Copy the message", smInstagram: "Open Instagram",
+      smMessagePret: "Message ready to send",
+      msgPrepare: "Message ready: copy it and send it to @odart3 on Instagram.",
+      msgCopie: "Message copied. Just paste it into Instagram.",
+      contactTitre: "Follow & acquire", contactArtsper: "ODart artist page",
+      contactNote: "Works presented by the Studio Tangerine gallery. For any acquisition or bespoke request, contact the artist via Instagram.",
+      nlTitre: "Tell me about new works",
+      nlTexte: "The waiting list will be activated with the artist. In the meantime, prepare your request: nothing is transmitted automatically, you send it yourself via Instagram.",
+      nlEmail: "Your e-mail", nlBouton: "Prepare my request",
+      nlPrepare: "Request ready: copy it and send it to @odart3 on Instagram. Automatic sign-up will be activated with the artist.",
+      footerLigne: "Pop art · Street art · Digital art · Mixed art — Toulon / Naples",
+      footerMention: "Mock-up awaiting the artist's approval — photos from his public Instagram account.",
+      lbLien: "See the Instagram post"
+    }
+  };
+  function t(cle) { return T[langue][cle] || T.fr[cle] || cle; }
+
+  /* Images statiques du HTML (hero, séries, atelier, exemples) */
   document.querySelectorAll("img[data-img]").forEach(function (img) {
     var src = imgSrc(img.getAttribute("data-img"));
     if (src) img.src = src;
@@ -40,7 +204,6 @@
   var piste = document.getElementById("carousel-piste");
   var compteur = document.getElementById("carousel-actuel");
   var progression = document.getElementById("carousel-progression-remplissage");
-
   DEFILE.forEach(function (oeuvre, i) {
     var figure = document.createElement("figure");
     figure.className = "slide";
@@ -61,7 +224,6 @@
     });
     piste.appendChild(figure);
   });
-
   var slides = piste.children;
   function indexActuel() {
     var centre = piste.scrollLeft + piste.clientWidth / 2;
@@ -95,10 +257,8 @@
     if (e.key === "ArrowRight") { e.preventDefault(); allerA(indexActuel() + 1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); allerA(indexActuel() - 1); }
   });
-
-  /* Défilement automatique, en pause au survol / toucher / focus */
   var enPause = false;
-  var minuteur = setInterval(function () {
+  setInterval(function () {
     if (enPause || !lightbox.hidden || document.hidden) return;
     var i = indexActuel();
     allerA(i >= DEFILE.length - 1 ? 0 : i + 1);
@@ -111,95 +271,292 @@
   });
   majCompteur();
 
-  /* ---------- Catalogue ---------- */
+  /* ---------- Catalogue avec statuts ----------
+     Statuts prudents : « artsper » seulement quand un prix Artsper est constaté,
+     « edition » quand la légende Instagram dit édition limitée, sinon « demande ».
+     Aucun « vendu » inventé. */
   var CATALOGUE = [
-    { img: "oeuvres/jungl", titre: "JUNGL$", annee: "2025", cat: "portraits", details: "Portrait en collage floral, papillons et billets" },
-    { img: "oeuvres/contemplation", titre: "Contemplation", annee: "2025", cat: "portraits", details: "Portrait voilé, matière et lumière" },
-    { img: "oeuvres/birth-of-medusa", titre: "Birth of Medusa", annee: "2025", cat: "portraits", details: "Méduse de pierre, serpents et or patiné" },
-    { img: "oeuvres/renaissance", titre: "Renaissance", annee: "2025", cat: "portraits", details: "Visage sculptural craquelé, grand format" },
-    { img: "oeuvres/monopoly-street", titre: "Monopoly Street", annee: "2024", cat: "editions", details: "Édition limitée" },
-    { img: "oeuvres/women-of-the-world", titre: "Women of the World", annee: "2024", cat: "portraits", details: "Série Women of the World, pièce encadrée" },
-    { img: "oeuvres/thousands-fight", titre: "Thousands Fight", annee: "2024", cat: "editions", details: "Édition limitée, hommage Basquiat / Warhol" },
-    { img: "oeuvres/masters-of-the-world", titre: "Masters of the World", annee: "2024", cat: "pop", details: "Série Masters of the World, Scrooge sur fond d'or" },
-    { img: "oeuvres/am-i-a-boy", titre: "Am I a Boy?!", annee: "2023", cat: "pop", details: "Dessin noir et blanc, grand format encadré" },
-    { img: "oeuvres/dreamer", titre: "Dreamer", annee: "2023", cat: "pop", details: "Mickey en couleurs, toile originale" },
-    { img: "oeuvres/not-a-liar", titre: "Not a Liar", annee: "2022", cat: "pop", details: "Aérosol et acrylique · 80 × 60 cm", prix: "1 300 €" },
-    { img: "oeuvres/peaky-scrooge", titre: "Peaky Scrooge", annee: "2022", cat: "pop", details: "Toile originale · 80 × 80 cm" },
-    { img: "oeuvres/double-trouble", titre: "Double Trouble", annee: "2022", cat: "pop", details: "Technique mixte sur toile · 80 × 60 cm", prix: "1 300 €" },
-    { img: "oeuvres/scrooge-daddy", titre: "Scrooge Daddy", annee: "2022", cat: "pop", details: "Aérosol et acrylique · 80 × 80 cm", prix: "1 300 €" },
-    { img: "oeuvres/the-one-and-only", titre: "The One and Only", annee: "2021", cat: "pop", details: "Acrylique sur toile · 116 × 73 cm" },
-    { img: "oeuvres/i-need-your-money", titre: "I Need Your Money", annee: "2021", cat: "pop", details: "Aérosol et acrylique · 80 × 60 cm" },
-    { img: "oeuvres/lion", titre: "Lion", annee: "2021", cat: "portraits", details: "Portrait animalier, bleu et or" },
-    { img: "oeuvres/vuitton-scrooge", titre: "Scrooge Vuitton", annee: "2021", cat: "pop", details: "Pop art, luxe et dérision" },
-    { img: "oeuvres/barils-hermes-chanel", titre: "Barils Hermès / Chanel", annee: "2020", cat: "objets", details: "Barils décorés, pièces de décoration" }
+    { img: "oeuvres/jungl", titre: "JUNGL$", annee: "2025", cat: "portraits", statut: "demande", details: "Portrait en collage floral, papillons et billets", detailsEn: "Floral collage portrait, butterflies and banknotes" },
+    { img: "oeuvres/contemplation", titre: "Contemplation", annee: "2025", cat: "portraits", statut: "demande", details: "Portrait voilé, matière et lumière", detailsEn: "Veiled portrait, matter and light" },
+    { img: "oeuvres/birth-of-medusa", titre: "Birth of Medusa", annee: "2025", cat: "portraits", statut: "demande", details: "Méduse de pierre, serpents et or patiné", detailsEn: "Stone Medusa, snakes and patinated gold" },
+    { img: "oeuvres/renaissance", titre: "Renaissance", annee: "2025", cat: "portraits", statut: "demande", details: "Visage sculptural craquelé, grand format", detailsEn: "Cracked sculptural face, large format" },
+    { img: "oeuvres/monopoly-street", titre: "Monopoly Street", annee: "2024", cat: "editions", statut: "edition", details: "Édition limitée", detailsEn: "Limited edition" },
+    { img: "oeuvres/women-of-the-world", titre: "Women of the World", annee: "2024", cat: "portraits", statut: "demande", details: "Série Women of the World, pièce encadrée", detailsEn: "Women of the World series, framed piece" },
+    { img: "oeuvres/thousands-fight", titre: "Thousands Fight", annee: "2024", cat: "editions", statut: "edition", details: "Édition limitée, hommage Basquiat / Warhol", detailsEn: "Limited edition, tribute to Basquiat / Warhol" },
+    { img: "oeuvres/masters-of-the-world", titre: "Masters of the World", annee: "2024", cat: "pop", statut: "demande", details: "Série Masters of the World, Scrooge sur fond d'or", detailsEn: "Masters of the World series, Scrooge on gold" },
+    { img: "oeuvres/am-i-a-boy", titre: "Am I a Boy?!", annee: "2023", cat: "pop", statut: "demande", details: "Dessin noir et blanc, grand format encadré", detailsEn: "Black-and-white drawing, large framed format" },
+    { img: "oeuvres/dreamer", titre: "Dreamer", annee: "2023", cat: "pop", statut: "demande", details: "Mickey en couleurs, toile originale", detailsEn: "Mickey in colour, original canvas" },
+    { img: "oeuvres/not-a-liar", titre: "Not a Liar", annee: "2022", cat: "pop", statut: "artsper", details: "Aérosol et acrylique · 80 × 60 cm", detailsEn: "Spray paint and acrylic · 80 × 60 cm", prix: "1 300 €", dims: [80, 60] },
+    { img: "oeuvres/peaky-scrooge", titre: "Peaky Scrooge", annee: "2022", cat: "pop", statut: "demande", details: "Toile originale · 80 × 80 cm", detailsEn: "Original canvas · 80 × 80 cm", dims: [80, 80] },
+    { img: "oeuvres/double-trouble", titre: "Double Trouble", annee: "2022", cat: "pop", statut: "artsper", details: "Technique mixte sur toile · 80 × 60 cm", detailsEn: "Mixed media on canvas · 80 × 60 cm", prix: "1 300 €", dims: [80, 60] },
+    { img: "oeuvres/scrooge-daddy", titre: "Scrooge Daddy", annee: "2022", cat: "pop", statut: "artsper", details: "Aérosol et acrylique · 80 × 80 cm", detailsEn: "Spray paint and acrylic · 80 × 80 cm", prix: "1 300 €", dims: [80, 80] },
+    { img: "oeuvres/the-one-and-only", titre: "The One and Only", annee: "2021", cat: "pop", statut: "demande", details: "Acrylique sur toile · 116 × 73 cm", detailsEn: "Acrylic on canvas · 116 × 73 cm", dims: [116, 73] },
+    { img: "oeuvres/i-need-your-money", titre: "I Need Your Money", annee: "2021", cat: "pop", statut: "demande", details: "Aérosol et acrylique · 80 × 60 cm", detailsEn: "Spray paint and acrylic · 80 × 60 cm", dims: [80, 60] },
+    { img: "oeuvres/lion", titre: "Lion", annee: "2021", cat: "portraits", statut: "demande", details: "Portrait animalier, bleu et or", detailsEn: "Animal portrait, blue and gold" },
+    { img: "oeuvres/vuitton-scrooge", titre: "Scrooge Vuitton", annee: "2021", cat: "pop", statut: "demande", details: "Pop art, luxe et dérision", detailsEn: "Pop art, luxury and irony" },
+    { img: "oeuvres/barils-hermes-chanel", titre: "Barils Hermès / Chanel", annee: "2020", cat: "objets", statut: "demande", details: "Barils décorés, pièces de décoration", detailsEn: "Decorated barrels, decorative pieces" }
   ];
   var catalogue = document.getElementById("catalogue");
-  CATALOGUE.forEach(function (oeuvre, i) {
-    var article = document.createElement("article");
-    article.className = "oeuvre";
-    article.dataset.cat = oeuvre.cat;
-    var img = document.createElement("img");
-    img.src = imgSrc(oeuvre.img);
-    img.alt = oeuvre.titre + " (" + oeuvre.annee + "), œuvre d'ODart";
-    img.loading = "lazy";
-    var cartel = document.createElement("div");
-    cartel.className = "oeuvre-cartel";
-    cartel.innerHTML =
-      '<p class="oeuvre-numero">N° ' + String(i + 1).padStart(2, "0") + "</p>" +
-      "<h3></h3>" +
-      '<p class="oeuvre-details">' + oeuvre.annee + " · " + oeuvre.details + "</p>" +
-      '<p class="oeuvre-prix">' + (oeuvre.prix || "Prix sur demande") + "</p>";
-    cartel.querySelector("h3").textContent = oeuvre.titre;
-    article.appendChild(img);
-    article.appendChild(cartel);
-    article.addEventListener("click", function () {
-      ouvrirLightbox(oeuvre.img, oeuvre.titre + " — " + oeuvre.annee, null);
+  var filtreCat = "toutes", filtreStatut = "tous";
+  function libelleStatut(statut) {
+    return statut === "artsper" ? t("statutArtsper") : statut === "edition" ? t("statutEdition") : t("statutDemande");
+  }
+  function rendreCatalogue() {
+    catalogue.innerHTML = "";
+    var visibles = 0;
+    CATALOGUE.forEach(function (oeuvre, i) {
+      if (filtreCat !== "toutes" && oeuvre.cat !== filtreCat) return;
+      if (filtreStatut !== "tous" && oeuvre.statut !== filtreStatut) return;
+      visibles++;
+      var article = document.createElement("article");
+      article.className = "oeuvre";
+      var img = document.createElement("img");
+      img.src = imgSrc(oeuvre.img);
+      img.alt = oeuvre.titre + " (" + oeuvre.annee + "), œuvre d'ODart";
+      img.loading = "lazy";
+      img.addEventListener("click", function () {
+        ouvrirLightbox(oeuvre.img, oeuvre.titre + " — " + oeuvre.annee, null);
+      });
+      var cartel = document.createElement("div");
+      cartel.className = "oeuvre-cartel";
+      cartel.innerHTML =
+        '<p class="oeuvre-numero">N° ' + String(i + 1).padStart(2, "0") + "</p>" +
+        "<h3></h3>" +
+        '<p class="oeuvre-details">' + oeuvre.annee + " · " + (langue === "en" ? oeuvre.detailsEn : oeuvre.details) + "</p>" +
+        '<p class="oeuvre-prix">' + (oeuvre.prix || t("prixDemande")) + "</p>" +
+        '<span class="oeuvre-badge badge-' + oeuvre.statut + '">' + libelleStatut(oeuvre.statut) + "</span><br>" +
+        '<a class="oeuvre-chez-vous" href="#chez-vous">' + t("voirChezVous") + "</a>";
+      cartel.querySelector("h3").textContent = oeuvre.titre;
+      cartel.querySelector(".oeuvre-chez-vous").addEventListener("click", function () {
+        choisirOeuvreChezVous(i);
+      });
+      article.appendChild(img);
+      article.appendChild(cartel);
+      catalogue.appendChild(article);
     });
-    catalogue.appendChild(article);
-  });
-
+    document.getElementById("catalogue-vide").hidden = visibles > 0;
+  }
   document.getElementById("filtres").addEventListener("click", function (e) {
     var bouton = e.target.closest("button[data-filtre]");
     if (!bouton) return;
     this.querySelectorAll("button").forEach(function (b) { b.classList.remove("actif"); });
     bouton.classList.add("actif");
-    var filtre = bouton.dataset.filtre;
-    catalogue.querySelectorAll(".oeuvre").forEach(function (el) {
-      el.hidden = filtre !== "toutes" && el.dataset.cat !== filtre;
-    });
+    filtreCat = bouton.dataset.filtre;
+    rendreCatalogue();
+  });
+  document.getElementById("filtres-statut").addEventListener("click", function (e) {
+    var bouton = e.target.closest("button[data-statut]");
+    if (!bouton) return;
+    this.querySelectorAll("button").forEach(function (b) { b.classList.remove("actif"); });
+    bouton.classList.add("actif");
+    filtreStatut = bouton.dataset.statut;
+    rendreCatalogue();
   });
 
-  /* ---------- Sur mesure : message copiable, aucun envoi ---------- */
+  /* ---------- Voir chez vous (100 % navigateur) ---------- */
+  var cvScene = document.getElementById("cv-scene");
+  var cvOeuvre = document.getElementById("cv-oeuvre");
+  var cvChoix = document.getElementById("cv-choix");
+  var cvEchelle = document.getElementById("cv-echelle");
+  var cvLargeurMur = document.getElementById("cv-largeur-mur");
+  var cvNote = document.getElementById("cv-echelle-note");
+  var cvMurPhoto = document.getElementById("cv-mur-photo");
+  var cvMurDemo = document.getElementById("cv-mur-demo");
+  var cvFichier = document.getElementById("cv-fichier");
+  var cvRetirer = document.getElementById("cv-retirer-photo");
+  var cvIndex = 10; /* Not a Liar, dimensions connues */
+  CATALOGUE.forEach(function (oeuvre, i) {
+    var option = document.createElement("option");
+    option.value = i;
+    option.textContent = oeuvre.titre + " (" + oeuvre.annee + ")" + (oeuvre.dims ? " — " + oeuvre.dims[0] + " × " + oeuvre.dims[1] + " cm" : "");
+    cvChoix.appendChild(option);
+  });
+  function majEchelleNote() {
+    var oeuvre = CATALOGUE[cvIndex];
+    var mur = parseFloat(cvLargeurMur.value) || 300;
+    var affiche = Math.round(mur * parseFloat(cvEchelle.value) / 100);
+    cvNote.textContent = oeuvre.dims
+      ? t("cvEchelleConnue")(oeuvre.titre, oeuvre.dims[0], oeuvre.dims[1], affiche)
+      : t("cvEchelleInconnue")(oeuvre.titre, affiche);
+  }
+  function choisirOeuvreChezVous(i) {
+    cvIndex = i;
+    cvChoix.value = String(i);
+    var oeuvre = CATALOGUE[i];
+    cvOeuvre.src = imgSrc(oeuvre.img);
+    cvOeuvre.alt = oeuvre.titre + " (" + oeuvre.annee + ")";
+    majEchelleNote();
+  }
+  cvChoix.addEventListener("change", function () { choisirOeuvreChezVous(parseInt(this.value, 10)); });
+  cvEchelle.addEventListener("input", function () {
+    cvOeuvre.style.width = this.value + "%";
+    majEchelleNote();
+  });
+  cvLargeurMur.addEventListener("input", majEchelleNote);
+  cvFichier.addEventListener("change", function () {
+    var fichier = this.files && this.files[0];
+    if (!fichier) return;
+    var lecteur = new FileReader();
+    lecteur.onload = function () {
+      cvMurPhoto.src = lecteur.result;
+      cvMurPhoto.hidden = false;
+      cvMurDemo.hidden = true;
+      cvRetirer.hidden = false;
+    };
+    lecteur.readAsDataURL(fichier);
+  });
+  cvRetirer.addEventListener("click", function () {
+    cvMurPhoto.src = "";
+    cvMurPhoto.hidden = true;
+    cvMurDemo.hidden = false;
+    cvRetirer.hidden = true;
+    cvFichier.value = "";
+  });
+  /* Glisser-déplacer (souris + tactile) */
+  var glissement = null;
+  cvOeuvre.addEventListener("pointerdown", function (e) {
+    var scene = cvScene.getBoundingClientRect();
+    var boite = cvOeuvre.getBoundingClientRect();
+    glissement = { dx: e.clientX - boite.left, dy: e.clientY - boite.top, scene: scene };
+    cvOeuvre.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  cvOeuvre.addEventListener("pointermove", function (e) {
+    if (!glissement) return;
+    var scene = cvScene.getBoundingClientRect();
+    var x = (e.clientX - glissement.dx - scene.left) / scene.width * 100;
+    var y = (e.clientY - glissement.dy - scene.top) / scene.height * 100;
+    x = Math.max(-10, Math.min(95, x));
+    y = Math.max(-10, Math.min(90, y));
+    cvOeuvre.style.left = x + "%";
+    cvOeuvre.style.top = y + "%";
+  });
+  ["pointerup", "pointercancel"].forEach(function (evt) {
+    cvOeuvre.addEventListener(evt, function () { glissement = null; });
+  });
+
+  /* ---------- Journal d'atelier : posts récents ---------- */
+  var JOURNAL = [
+    { img: "carousel/00", titre: "JUNGL$", date: "2025-11-26", url: "https://www.instagram.com/p/DRhTpSKiIx1/" },
+    { img: "carousel/01", titre: "Contemplation", date: "2025-09-25", url: "https://www.instagram.com/p/DPBibZ4CKGT/" },
+    { img: "carousel/02", titre: "Birth of Medusa", date: "2025-02-10", url: "https://www.instagram.com/p/DF49gk9Mb_G/" },
+    { img: "carousel/03", titre: "Renaissance", date: "2025-02-06", url: "https://www.instagram.com/p/DFvCVpfM007/" },
+    { img: "carousel/04", titre: "Composition figurative", date: "2024-12-21", url: "https://www.instagram.com/p/DD10E2psO4I/" },
+    { img: "carousel/05", titre: "Personnage Monopoly", date: "2024-11-20", url: "https://www.instagram.com/p/DCl1oqzsBnK/" }
+  ];
+  function rendreJournal() {
+    var grille = document.getElementById("journal-grille");
+    grille.innerHTML = "";
+    JOURNAL.forEach(function (entree) {
+      var a = document.createElement("a");
+      a.className = "journal-entree";
+      a.href = entree.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      var dateLisible = new Date(entree.date + "T12:00:00").toLocaleDateString(
+        langue === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+      a.innerHTML = '<img alt="" loading="lazy"><span class="journal-date"></span><h3></h3>';
+      a.querySelector("img").src = imgSrc(entree.img);
+      a.querySelector("img").alt = entree.titre + ", œuvre d'ODart";
+      a.querySelector(".journal-date").textContent = dateLisible;
+      a.querySelector("h3").textContent = entree.titre;
+      grille.appendChild(a);
+    });
+  }
+
+  /* ---------- Sur mesure : brief guidé, message copiable, aucun envoi ---------- */
   var formulaire = document.getElementById("formulaire-sur-mesure");
   var blocMessage = document.getElementById("bloc-message");
   var messagePrepare = document.getElementById("message-prepare");
   var boutonCopier = document.getElementById("bouton-copier");
   var noteCopie = document.getElementById("note-copie");
+  function copierTexte(zone, note) {
+    function fait() { note.textContent = t("msgCopie"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(zone.value).then(fait, function () {
+        zone.select(); document.execCommand("copy"); fait();
+      });
+    } else {
+      zone.select(); document.execCommand("copy"); fait();
+    }
+  }
   formulaire.addEventListener("submit", function (e) {
     e.preventDefault();
     var nom = document.getElementById("champ-nom").value.trim();
     var type = document.getElementById("champ-type").value;
+    var format = document.getElementById("champ-format").value;
+    var theme = document.getElementById("champ-theme").value.trim();
+    var budget = document.getElementById("champ-budget").value;
     var dimensions = document.getElementById("champ-dimensions").value.trim();
     var idee = document.getElementById("champ-idee").value.trim();
-    var lignes = ["Bonjour ODart,", ""];
-    lignes.push("Je vous contacte pour une création sur mesure : " + type.toLowerCase() + ".");
-    if (dimensions) lignes.push("Dimensions envisagées : " + dimensions + ".");
-    if (idee) lignes.push("Mon idée : " + idee);
-    lignes.push("", "Pouvez-vous me dire si ce projet est réalisable, ainsi que le délai et le tarif ?");
-    if (nom) lignes.push("", "Merci d'avance,", nom);
+    var lignes;
+    if (langue === "en") {
+      lignes = ["Hello ODart,", "", "I am contacting you about a bespoke creation: " + type.toLowerCase() + "."];
+      lignes.push("Envisaged format: " + format + ".");
+      if (dimensions) lignes.push("Exact dimensions: " + dimensions + ".");
+      if (theme) lignes.push("Theme: " + theme + ".");
+      lignes.push("Indicative budget: " + budget + ".");
+      if (idee) lignes.push("My idea: " + idee);
+      lignes.push("", "Could you tell me whether this project is feasible, and the timing and price?");
+      if (nom) lignes.push("", "Thank you,", nom);
+    } else {
+      lignes = ["Bonjour ODart,", "", "Je vous contacte pour une création sur mesure : " + type.toLowerCase() + "."];
+      lignes.push("Format envisagé : " + format + ".");
+      if (dimensions) lignes.push("Dimensions précises : " + dimensions + ".");
+      if (theme) lignes.push("Thème : " + theme + ".");
+      lignes.push("Budget indicatif : " + budget + ".");
+      if (idee) lignes.push("Mon idée : " + idee);
+      lignes.push("", "Pouvez-vous me dire si ce projet est réalisable, ainsi que le délai et le tarif ?");
+      if (nom) lignes.push("", "Merci d'avance,", nom);
+    }
     messagePrepare.value = lignes.join("\n");
     blocMessage.hidden = false;
     boutonCopier.hidden = false;
-    noteCopie.textContent = "Message préparé : copiez-le puis envoyez-le à @odart3 sur Instagram.";
+    noteCopie.textContent = t("msgPrepare");
   });
-  boutonCopier.addEventListener("click", function () {
-    function fait() { noteCopie.textContent = "Message copié. Il ne reste plus qu'à le coller dans Instagram."; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(messagePrepare.value).then(fait, function () {
-        messagePrepare.select(); document.execCommand("copy"); fait();
-      });
-    } else {
-      messagePrepare.select(); document.execCommand("copy"); fait();
-    }
+  boutonCopier.addEventListener("click", function () { copierTexte(messagePrepare, noteCopie); });
+
+  /* ---------- Liste d'attente : aucun envoi, message préparé ---------- */
+  var formulaireNl = document.getElementById("formulaire-newsletter");
+  var blocNl = document.getElementById("bloc-message-nl");
+  var messageNl = document.getElementById("message-nl");
+  var boutonCopierNl = document.getElementById("bouton-copier-nl");
+  var noteNl = document.getElementById("note-nl");
+  formulaireNl.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = document.getElementById("champ-email").value.trim();
+    messageNl.value = langue === "en"
+      ? "Hello ODart,\n\nPlease let me know about your new works" + (email ? " at " + email : "") + ".\n\nThank you!"
+      : "Bonjour ODart,\n\nPrévenez-moi de vos nouvelles œuvres" + (email ? " à l'adresse " + email : "") + ".\n\nMerci !";
+    blocNl.hidden = false;
+    boutonCopierNl.hidden = false;
+    noteNl.textContent = t("nlPrepare");
   });
+  boutonCopierNl.addEventListener("click", function () { copierTexte(messageNl, noteNl); });
+
+  /* ---------- Bascule FR / EN ---------- */
+  var bascule = document.getElementById("bascule-langue");
+  function appliquerLangue() {
+    document.documentElement.lang = langue;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      el.innerHTML = t(el.getAttribute("data-i18n-html"));
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      el.placeholder = t(el.getAttribute("data-i18n-ph"));
+    });
+    bascule.innerHTML = langue === "fr" ? "FR · <span>EN</span>" : "<span>FR</span> · EN";
+    rendreCatalogue();
+    rendreJournal();
+    majEchelleNote();
+  }
+  bascule.addEventListener("click", function () {
+    langue = langue === "fr" ? "en" : "fr";
+    appliquerLangue();
+  });
+
+  choisirOeuvreChezVous(cvIndex);
+  appliquerLangue();
 })();

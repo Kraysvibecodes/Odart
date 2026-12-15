@@ -20,13 +20,15 @@
 <header class="nav">
   <a class="nav-logo" href="#haut">OD<span>art</span></a>
   <nav>
-    <a href="#defile">Le défilé</a>
-    <a href="#oeuvres">Œuvres</a>
-    <a href="#series">Séries</a>
-    <a href="#artiste">L'artiste</a>
-    <a href="#sur-mesure">Sur mesure</a>
+    <a href="#defile" data-i18n="navDefile">Le défilé</a>
+    <a href="#oeuvres" data-i18n="navOeuvres">Œuvres</a>
+    <a href="#chez-vous" data-i18n="navChezVous">Chez vous</a>
+    <a href="#artiste" data-i18n="navArtiste">L'artiste</a>
+    <a href="#journal">Journal</a>
+    <a href="#sur-mesure" data-i18n="navSurMesure">Sur mesure</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button type="button" id="bascule-langue" class="bascule-langue" aria-label="Switch language / Changer de langue">FR · <span>EN</span></button>
 </header>
 
 <main id="haut">
@@ -34,33 +36,32 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-texte">
-      <p class="sur-titre">Toulon — Naples · Pop art · Street art</p>
+      <p class="sur-titre" data-i18n="heroSurTitre">Toulon — Naples · Pop art · Street art</p>
       <h1>ODart</h1>
-      <p class="hero-accroche">Une ode à la vie, à la joie<br>et à la liberté.</p>
-      <p class="hero-intro">Digital art, mixed art, portraits et icônes de la pop culture :
+      <p class="hero-accroche" data-i18n-html="heroAccroche">Une ode à la vie, à la joie<br>et à la liberté.</p>
+      <p class="hero-intro" data-i18n="heroIntro">Digital art, mixed art, portraits et icônes de la pop culture :
       des œuvres comme des partitions, où se mêlent rythme, émotion et mouvement,
       entre la rade de Toulon et la lumière de Naples.</p>
       <div class="hero-liens">
-        <a class="bouton bouton-plein" href="#defile">Voir le défilé des œuvres</a>
-        <a class="bouton" href="#sur-mesure">Commander sur mesure</a>
+        <a class="bouton bouton-plein" href="#defile" data-i18n="heroBouton1">Voir le défilé des œuvres</a>
+        <a class="bouton" href="#chez-vous" data-i18n="heroBouton2">Voir une œuvre chez vous</a>
       </div>
     </div>
     <figure class="hero-image">
       <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/jungl" alt="JUNGL$, œuvre d'ODart : portrait féminin en collage floral" fetchpriority="high">
       <figcaption>JUNGL$ — 2025</figcaption>
     </figure>
-    <p class="hero-vertical" aria-hidden="true">Né en 1982 · Rade de Toulon</p>
+    <p class="hero-vertical" aria-hidden="true" data-i18n="heroVertical">Né en 1982 · Rade de Toulon</p>
   </section>
 
   <!-- CAROUSEL -->
   <section class="defile" id="defile">
     <div class="section-tete">
       <p class="sur-titre">2020 — 2025</p>
-      <h2>Toute l'œuvre, en un défilé</h2>
-      <p class="section-intro">Soixante-deux pièces, des premiers dessins au crayon aux grandes
+      <h2 data-i18n="defileTitre">Toute l'œuvre, en un défilé</h2>
+      <p class="section-intro" data-i18n="defileIntro">Soixante-deux pièces, des premiers dessins au crayon aux grandes
       toiles récentes. Faites défiler, cliquez pour agrandir.</p>
     </div>
-
     <div class="carousel" id="carousel">
       <div class="carousel-piste" id="carousel-piste" tabindex="0" aria-label="Carousel des œuvres d'ODart"></div>
       <div class="carousel-barre">
@@ -77,45 +78,89 @@
   <!-- CATALOGUE -->
   <section class="oeuvres" id="oeuvres">
     <div class="section-tete">
-      <p class="sur-titre">Catalogue</p>
-      <h2>Œuvres choisies</h2>
-      <p class="section-intro">Une sélection numérotée, façon cartels de galerie.
+      <p class="sur-titre" data-i18n="catSurTitre">Catalogue</p>
+      <h2 data-i18n="catTitre">Œuvres choisies</h2>
+      <p class="section-intro" data-i18n="catIntro">Une sélection numérotée, façon cartels de galerie.
       Les prix indiqués sont ceux constatés sur Artsper / Studio Tangerine ;
       ils sont susceptibles d'évoluer. Pour les autres pièces, informations sur demande.</p>
     </div>
     <div class="filtres" id="filtres" role="group" aria-label="Filtrer les œuvres">
-      <button type="button" data-filtre="toutes" class="actif">Toutes</button>
-      <button type="button" data-filtre="portraits">Portraits &amp; figures</button>
-      <button type="button" data-filtre="pop">Pop &amp; street</button>
-      <button type="button" data-filtre="editions">Éditions limitées</button>
-      <button type="button" data-filtre="objets">Objets &amp; déco</button>
+      <button type="button" data-filtre="toutes" class="actif" data-i18n="fToutes">Toutes</button>
+      <button type="button" data-filtre="portraits" data-i18n="fPortraits">Portraits &amp; figures</button>
+      <button type="button" data-filtre="pop" data-i18n="fPop">Pop &amp; street</button>
+      <button type="button" data-filtre="editions" data-i18n="fEditions">Éditions limitées</button>
+      <button type="button" data-filtre="objets" data-i18n="fObjets">Objets &amp; déco</button>
+    </div>
+    <div class="filtres filtres-statut" id="filtres-statut" role="group" aria-label="Filtrer par disponibilité">
+      <span class="filtres-etiquette" data-i18n="fDispo">Disponibilité :</span>
+      <button type="button" data-statut="tous" class="actif" data-i18n="fTousStatuts">Tous statuts</button>
+      <button type="button" data-statut="artsper" data-i18n="statutArtsper">Disponible sur Artsper</button>
+      <button type="button" data-statut="edition" data-i18n="statutEdition">Édition limitée</button>
+      <button type="button" data-statut="demande" data-i18n="statutDemande">Disponibilité sur demande</button>
     </div>
     <div class="catalogue" id="catalogue"></div>
+    <p class="catalogue-vide" id="catalogue-vide" hidden data-i18n="catVide">Aucune œuvre ne correspond à ces filtres.</p>
+  </section>
+
+  <!-- VOIR CHEZ VOUS -->
+  <section class="chez-vous" id="chez-vous">
+    <div class="section-tete">
+      <p class="sur-titre" data-i18n="cvSurTitre">Projection</p>
+      <h2 data-i18n="cvTitre">Voir l'œuvre chez vous</h2>
+      <p class="section-intro" data-i18n="cvIntro">Chargez une photo de votre mur, choisissez une œuvre, déplacez-la
+      et réglez sa taille. Tout se passe dans votre navigateur : votre photo n'est envoyée nulle part.</p>
+    </div>
+    <div class="cv-grille">
+      <div class="cv-scene" id="cv-scene">
+        <img class="cv-mur-photo" id="cv-mur-photo" alt="" hidden>
+        <div class="cv-mur-demo" id="cv-mur-demo" aria-hidden="true">
+          <span class="cv-canape"></span>
+        </div>
+        <img class="cv-oeuvre" id="cv-oeuvre" alt="" draggable="false">
+      </div>
+      <div class="cv-controles">
+        <label><span data-i18n="cvOeuvre">Œuvre</span>
+          <select id="cv-choix"></select>
+        </label>
+        <label><span data-i18n="cvPhoto">Photo de votre mur</span>
+          <input type="file" id="cv-fichier" accept="image/*">
+        </label>
+        <button type="button" class="bouton" id="cv-retirer-photo" hidden data-i18n="cvRetirer">Retirer la photo</button>
+        <label><span data-i18n="cvTaille">Taille de l'œuvre</span>
+          <input type="range" id="cv-echelle" min="12" max="85" value="38">
+        </label>
+        <label><span data-i18n="cvLargeurMur">Largeur du mur photographié (cm, pour l'échelle)</span>
+          <input type="number" id="cv-largeur-mur" min="50" max="2000" step="10" value="300">
+        </label>
+        <p class="cv-echelle-note" id="cv-echelle-note" aria-live="polite"></p>
+        <p class="cv-aide" data-i18n="cvAide">Glissez l'œuvre sur la photo pour la placer. Sans photo, un mur neutre de démonstration est utilisé.</p>
+      </div>
+    </div>
   </section>
 
   <!-- SÉRIES -->
   <section class="series" id="series">
     <div class="section-tete section-tete-clair">
-      <p class="sur-titre">Séries</p>
-      <h2>Des mondes qui se répondent</h2>
+      <p class="sur-titre" data-i18n="seriesSurTitre">Séries</p>
+      <h2 data-i18n="seriesTitre">Des mondes qui se répondent</h2>
     </div>
     <div class="series-grille">
       <article class="serie">
         <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/women-of-the-world" alt="Women of the World, portrait encadré" loading="lazy">
         <h3>Women of the World</h3>
-        <p>Des visages de femmes du monde entier, voilés de matière, de motifs et de
+        <p data-i18n="serie1">Des visages de femmes du monde entier, voilés de matière, de motifs et de
         fragments d'ailleurs. La série la plus contemplative d'ODart.</p>
       </article>
       <article class="serie serie-decalee">
         <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/masters-of-the-world" alt="Masters of the World, Scrooge sur fond d'or" loading="lazy">
         <h3>Masters of the World</h3>
-        <p>Scrooge en maître du monde, couronné d'or et d'ironie : une satire tendre
+        <p data-i18n="serie2">Scrooge en maître du monde, couronné d'or et d'ironie : une satire tendre
         du luxe, de l'argent et de ceux qui le thésaurisent.</p>
       </article>
       <article class="serie">
         <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/monopoly-street" alt="Monopoly Street, édition limitée" loading="lazy">
         <h3>Money &amp; pop icons</h3>
-        <p>Monopoly, Mickey, Donald, Basquiat, Warhol : les icônes de la pop culture
+        <p data-i18n="serie3">Monopoly, Mickey, Donald, Basquiat, Warhol : les icônes de la pop culture
         passées au tamis du street art et du billet de banque.</p>
       </article>
     </div>
@@ -124,115 +169,231 @@
   <!-- ARTISTE / ATELIER -->
   <section class="artiste" id="artiste">
     <div class="artiste-texte">
-      <p class="sur-titre">L'artiste</p>
-      <h2>Né sur les bords de la plus belle rade d'Europe</h2>
-      <p>ODart naît en <strong>1982</strong>, sur les bords de la rade de Toulon. Son pseudonyme
+      <p class="sur-titre" data-i18n="artSurTitre">L'artiste</p>
+      <h2 data-i18n="artTitre">Né sur les bords de la plus belle rade d'Europe</h2>
+      <p data-i18n-html="artP1">ODart naît en <strong>1982</strong>, sur les bords de la rade de Toulon. Son pseudonyme
       s'impose naturellement, formé des initiales de son nom : ODart, comme une
       <em>ode à la vie, à la joie et à la liberté</em>.</p>
-      <blockquote>« Le monde est un poème sous le regard d'un enfant. »
+      <blockquote><span data-i18n="artCitation">« Le monde est un poème sous le regard d'un enfant. »</span>
         <cite>— Marengo</cite>
       </blockquote>
-      <p>Cette phrase résonne comme un fil conducteur dans son parcours : il aborde la
+      <p data-i18n="artP2">Cette phrase résonne comme un fil conducteur dans son parcours : il aborde la
       création avec la curiosité et la sensibilité d'un explorateur, dans un
       émerveillement permanent face à un monde en perpétuelle mutation.</p>
-      <p><strong>Autodidacte</strong>, il délaisse costumes et conventions pour plonger dans un
+      <p data-i18n-html="artP3"><strong>Autodidacte</strong>, il délaisse costumes et conventions pour plonger dans un
       univers qui le fascine depuis l'enfance. Porté par une passion insatiable pour le
       cinéma, les sports, la pop culture, la géopolitique et les voyages, il s'ouvre à
       toutes les formes d'expression : de la légèreté d'une esquisse à la densité d'une
       toile, chaque œuvre devient une partition, une musique visuelle.</p>
-      <p>Ses œuvres sont présentées par la galerie <strong>Studio Tangerine</strong> et sur
+      <p data-i18n-html="artP4">Ses œuvres sont présentées par la galerie <strong>Studio Tangerine</strong> et sur
       <a href="https://www.artsper.com/fr/artistes-contemporains/france/92007/odart" target="_blank" rel="noopener">Artsper</a>.</p>
     </div>
     <div class="atelier">
       <figure class="atelier-grand">
         <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/atelier-mickey-chevalet" alt="Grande toile Mickey noir et blanc sur chevalet dans l'atelier" loading="lazy">
-        <figcaption>À l'atelier, une toile en cours sur le chevalet.</figcaption>
+        <figcaption data-i18n="atelier1">À l'atelier, une toile en cours sur le chevalet.</figcaption>
       </figure>
       <figure>
         <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/main-dessin-regard" alt="Main tenant un dessin de regard au crayon" loading="lazy">
-        <figcaption>« Dessine-moi un regard… »</figcaption>
+        <figcaption data-i18n="atelier2">« Dessine-moi un regard… »</figcaption>
       </figure>
       <figure>
         <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/portrait-tablette" alt="Portrait au crayon à côté de la tablette de référence" loading="lazy">
-        <figcaption>Portrait en cours, d'après modèle.</figcaption>
+        <figcaption data-i18n="atelier3">Portrait en cours, d'après modèle.</figcaption>
       </figure>
       <figure>
         <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/main-dessin-portrait" alt="Main tenant un portrait dessiné au trait" loading="lazy">
-        <figcaption>Dessin au trait, tenu à la main.</figcaption>
+        <figcaption data-i18n="atelier4">Dessin au trait, tenu à la main.</figcaption>
       </figure>
       <figure>
         <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/interieur-barils" alt="Barils décorés Chanel dans un intérieur" loading="lazy">
-        <figcaption>Les barils, pièces de décoration.</figcaption>
+        <figcaption data-i18n="atelier5">Les barils, pièces de décoration.</figcaption>
       </figure>
       <figure class="atelier-large">
         <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/artiste-dos-veste" alt="Veste customisée portée en soirée" loading="lazy">
-        <figcaption>Customisation : une veste peinte, portée en soirée.</figcaption>
+        <figcaption data-i18n="atelier6">Customisation : une veste peinte, portée en soirée.</figcaption>
       </figure>
     </div>
+  </section>
+
+  <!-- GALERIES & EXPOSITIONS -->
+  <section class="galeries" id="galeries">
+    <div class="section-tete">
+      <p class="sur-titre" data-i18n="galSurTitre">Galeries &amp; plateformes</p>
+      <h2 data-i18n="galTitre">Où voir et acquérir ses œuvres</h2>
+    </div>
+    <div class="galeries-grille">
+      <a class="galerie-carte" href="https://studiotangerine.fr/collections/odart" target="_blank" rel="noopener">
+        <span data-i18n="gal1Type">Galerie</span><strong>Studio Tangerine</strong>
+        <p data-i18n="gal1">La galerie qui présente ODart et ses œuvres en vente.</p>
+      </a>
+      <a class="galerie-carte" href="https://www.artsper.com/fr/artistes-contemporains/france/92007/odart" target="_blank" rel="noopener">
+        <span data-i18n="gal2Type">Plateforme</span><strong>Artsper</strong>
+        <p data-i18n="gal2">Sa page artiste : œuvres, prix et acquisition en ligne.</p>
+      </a>
+      <a class="galerie-carte" href="https://www.artalistic.com/en/artistes/france/607/odart" target="_blank" rel="noopener">
+        <span data-i18n="gal3Type">Plateforme</span><strong>Artalistic</strong>
+        <p data-i18n="gal3">Biographie et œuvres présentées via Studio Tangerine.</p>
+      </a>
+    </div>
+    <div class="expositions">
+      <h3 data-i18n="expoTitre">Expositions</h3>
+      <p data-i18n="expoTexte">La liste des expositions passées et à venir sera complétée avec l'artiste.</p>
+    </div>
+    <div class="reassurance">
+      <article>
+        <h3 data-i18n="rea1Titre">Certificat d'authenticité</h3>
+        <p data-i18n="rea1">À confirmer selon l'œuvre : demandez à l'artiste ou à la galerie le certificat
+        qui accompagne la pièce avant l'acquisition.</p>
+      </article>
+      <article>
+        <h3 data-i18n="rea2Titre">Encadrement</h3>
+        <p data-i18n="rea2">Certaines pièces sont présentées encadrées, d'autres prêtes à accrocher :
+        l'encadrement éventuel est à confirmer selon l'œuvre.</p>
+      </article>
+      <article>
+        <h3 data-i18n="rea3Titre">Livraison</h3>
+        <p data-i18n="rea3">Pour les ventes via Artsper, la livraison suit les conditions de la plateforme ;
+        en direct, les modalités sont à convenir avec l'artiste ou la galerie.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- JOURNAL D'ATELIER -->
+  <section class="journal" id="journal">
+    <div class="section-tete">
+      <p class="sur-titre" data-i18n="journalSurTitre">Journal d'atelier</p>
+      <h2 data-i18n="journalTitre">Dernières pièces</h2>
+      <p class="section-intro" data-i18n="journalIntro">Les publications récentes de l'artiste, de la plus récente à la plus ancienne.
+      Cliquez pour voir le post d'origine.</p>
+    </div>
+    <div class="journal-grille" id="journal-grille"></div>
   </section>
 
   <!-- SUR MESURE -->
   <section class="sur-mesure" id="sur-mesure">
     <div class="section-tete">
-      <p class="sur-titre">Création sur mesure</p>
-      <h2>Un projet, une pièce unique</h2>
-      <p class="section-intro">Portrait, toile pop, customisation d'un objet ou d'un vêtement :
+      <p class="sur-titre" data-i18n="smSurTitre">Création sur mesure</p>
+      <h2 data-i18n="smTitre">Un projet, une pièce unique</h2>
+      <p class="section-intro" data-i18n="smIntro">Portrait, toile pop, customisation d'un objet ou d'un vêtement :
       décrivez votre idée, le site prépare un message prêt à envoyer à l'artiste
       via Instagram. Rien n'est transmis automatiquement.</p>
     </div>
+
+    <div class="sm-exemples">
+      <figure>
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/artiste-dos-veste" alt="Veste customisée portée" loading="lazy">
+        <figcaption data-i18n="smEx1">Customisation de vêtement — veste peinte portée en soirée</figcaption>
+      </figure>
+      <figure>
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/barils-hermes-chanel" alt="Barils décorés" loading="lazy">
+        <figcaption data-i18n="smEx2">Objets décorés — barils Hermès / Chanel</figcaption>
+      </figure>
+      <figure>
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/atelier-mickey-chevalet" alt="Toile sur chevalet à l'atelier" loading="lazy">
+        <figcaption data-i18n="smEx3">Toiles originales — pièce en cours à l'atelier</figcaption>
+      </figure>
+    </div>
+
+    <ol class="sm-etapes">
+      <li><strong data-i18n="smEtape1T">1. Échange</strong><span data-i18n="smEtape1">Vous décrivez votre idée avec le brief ci-dessous, l'artiste vous répond sur la faisabilité.</span></li>
+      <li><strong data-i18n="smEtape2T">2. Proposition</strong><span data-i18n="smEtape2">Format, technique, tarif et délai sont convenus ensemble avant de commencer.</span></li>
+      <li><strong data-i18n="smEtape3T">3. Création</strong><span data-i18n="smEtape3">La pièce prend forme à l'atelier ; le délai exact est à confirmer avec l'artiste selon le projet.</span></li>
+      <li><strong data-i18n="smEtape4T">4. Livraison</strong><span data-i18n="smEtape4">Remise ou expédition de la pièce terminée, modalités à convenir ensemble.</span></li>
+    </ol>
+
     <form class="formulaire" id="formulaire-sur-mesure">
-      <label>Votre nom
-        <input type="text" id="champ-nom" autocomplete="name" placeholder="Prénom Nom">
+      <label><span data-i18n="smNom">Votre nom</span>
+        <input type="text" id="champ-nom" autocomplete="name" data-i18n-ph="smNomPh" placeholder="Prénom Nom">
       </label>
-      <label>Type de création
+      <label><span data-i18n="smType">Type de pièce</span>
         <select id="champ-type">
-          <option>Toile originale</option>
-          <option>Portrait</option>
-          <option>Édition limitée</option>
-          <option>Customisation (objet, vêtement…)</option>
-          <option>Autre projet</option>
+          <option data-i18n="smType1">Toile originale</option>
+          <option data-i18n="smType2">Portrait</option>
+          <option data-i18n="smType3">Édition limitée</option>
+          <option data-i18n="smType4">Customisation (objet, vêtement…)</option>
+          <option data-i18n="smType5">Autre projet</option>
         </select>
       </label>
-      <label>Dimensions envisagées
+      <label><span data-i18n="smFormat">Format envisagé</span>
+        <select id="champ-format">
+          <option data-i18n="smFormat0">À définir ensemble</option>
+          <option>40 × 40 cm</option>
+          <option>60 × 80 cm</option>
+          <option>80 × 80 cm</option>
+          <option>100 × 100 cm</option>
+          <option data-i18n="smFormat5">Grand format / sur mesure</option>
+        </select>
+      </label>
+      <label><span data-i18n="smTheme">Thème</span>
+        <input type="text" id="champ-theme" data-i18n-ph="smThemePh" placeholder="Ex. portrait, pop culture, Méditerranée…">
+      </label>
+      <label><span data-i18n="smBudget">Budget indicatif</span>
+        <select id="champ-budget">
+          <option data-i18n="smBudget0">À discuter</option>
+          <option data-i18n="smBudget1">Moins de 500 €</option>
+          <option>500 – 1 000 €</option>
+          <option>1 000 – 2 000 €</option>
+          <option data-i18n="smBudget4">Plus de 2 000 €</option>
+        </select>
+      </label>
+      <label><span data-i18n="smDimensions">Dimensions précises (si connues)</span>
         <input type="text" id="champ-dimensions" placeholder="Ex. 80 × 80 cm">
       </label>
-      <label class="pleine-largeur">Votre idée
-        <textarea id="champ-idee" rows="4" placeholder="Thème, couleurs, délai souhaité…"></textarea>
+      <label class="pleine-largeur"><span data-i18n="smIdee">Votre idée</span>
+        <textarea id="champ-idee" rows="4" data-i18n-ph="smIdeePh" placeholder="Couleurs, références, délai souhaité…"></textarea>
       </label>
       <div class="formulaire-actions pleine-largeur">
-        <button type="submit" class="bouton bouton-plein">Préparer le message</button>
-        <button type="button" class="bouton" id="bouton-copier" hidden>Copier le message</button>
-        <a class="bouton" href="https://www.instagram.com/odart3/" target="_blank" rel="noopener">Ouvrir Instagram</a>
+        <button type="submit" class="bouton bouton-plein" data-i18n="smPreparer">Préparer le message</button>
+        <button type="button" class="bouton" id="bouton-copier" hidden data-i18n="smCopier">Copier le message</button>
+        <a class="bouton" href="https://www.instagram.com/odart3/" target="_blank" rel="noopener" data-i18n="smInstagram">Ouvrir Instagram</a>
       </div>
-      <label class="pleine-largeur" id="bloc-message" hidden>Message prêt à envoyer
-        <textarea id="message-prepare" rows="6" readonly></textarea>
+      <label class="pleine-largeur" id="bloc-message" hidden><span data-i18n="smMessagePret">Message prêt à envoyer</span>
+        <textarea id="message-prepare" rows="8" readonly></textarea>
       </label>
       <p class="formulaire-note pleine-largeur" id="note-copie" aria-live="polite"></p>
     </form>
   </section>
 
-  <!-- CONTACT -->
+  <!-- CONTACT + LISTE D'ATTENTE -->
   <section class="contact" id="contact">
     <p class="sur-titre">Contact</p>
-    <h2>Suivre &amp; acquérir</h2>
+    <h2 data-i18n="contactTitre">Suivre &amp; acquérir</h2>
     <div class="contact-liens">
       <a href="https://www.instagram.com/odart3/" target="_blank" rel="noopener">
         <span>Instagram</span><strong>@odart3</strong>
       </a>
       <a href="https://www.artsper.com/fr/artistes-contemporains/france/92007/odart" target="_blank" rel="noopener">
-        <span>Artsper</span><strong>Page artiste ODart</strong>
+        <span>Artsper</span><strong data-i18n="contactArtsper">Page artiste ODart</strong>
       </a>
     </div>
-    <p class="contact-note">Œuvres présentées par la galerie Studio Tangerine.
+    <p class="contact-note" data-i18n="contactNote">Œuvres présentées par la galerie Studio Tangerine.
     Pour toute demande d'acquisition ou de création sur mesure, contactez l'artiste via Instagram.</p>
+
+    <div class="newsletter">
+      <h3 data-i18n="nlTitre">Prévenez-moi des nouvelles œuvres</h3>
+      <p data-i18n="nlTexte">La liste d'attente sera activée avec l'artiste. En attendant, préparez votre demande :
+      rien n'est transmis automatiquement, vous l'envoyez vous-même via Instagram.</p>
+      <form class="newsletter-formulaire" id="formulaire-newsletter">
+        <label><span data-i18n="nlEmail">Votre e-mail</span>
+          <input type="email" id="champ-email" autocomplete="email" placeholder="vous@exemple.fr">
+        </label>
+        <button type="submit" class="bouton bouton-plein" data-i18n="nlBouton">Préparer ma demande</button>
+        <button type="button" class="bouton" id="bouton-copier-nl" hidden data-i18n="smCopier">Copier le message</button>
+      </form>
+      <label class="newsletter-message" id="bloc-message-nl" hidden><span data-i18n="smMessagePret">Message prêt à envoyer</span>
+        <textarea id="message-nl" rows="4" readonly></textarea>
+      </label>
+      <p class="formulaire-note" id="note-nl" aria-live="polite"></p>
+    </div>
   </section>
 
 </main>
 
 <footer>
   <p class="footer-logo">OD<span>art</span></p>
-  <p>Pop art · Street art · Digital art · Mixed art — Toulon / Naples</p>
-  <p class="footer-mention">Maquette en attente de validation de l'artiste — photos issues de son compte Instagram public.</p>
+  <p data-i18n="footerLigne">Pop art · Street art · Digital art · Mixed art — Toulon / Naples</p>
+  <p class="footer-mention" data-i18n="footerMention">Maquette en attente de validation de l'artiste — photos issues de son compte Instagram public.</p>
 </footer>
 
 <!-- LIGHTBOX -->
@@ -242,7 +403,7 @@
     <img id="lightbox-image" src="" alt="">
     <figcaption>
       <span id="lightbox-titre"></span>
-      <a id="lightbox-lien" href="#" target="_blank" rel="noopener" hidden>Voir le post Instagram</a>
+      <a id="lightbox-lien" href="#" target="_blank" rel="noopener" hidden data-i18n="lbLien">Voir le post Instagram</a>
     </figcaption>
   </figure>
 </div>
