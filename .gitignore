@@ -1,0 +1,14 @@
+# Divers
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+
+# Vercel (état local de la CLI)
+.vercel/
+
+# Dépendances / build (le site n'en a pas, par précaution)
+node_modules/
+dist/

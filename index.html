@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ODart — Pop art, street art, digital &amp; mixed art</title>
+<meta name="description" content="ODart, artiste né en 1982 sur les bords de la rade de Toulon. Pop art, street art, digital art, mixed art et créations sur mesure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="assets-data-1.js"></script>
+<script defer src="assets-data-2.js"></script>
+<script defer src="assets-data-3.js"></script>
+<script defer src="assets-data-4.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-logo" href="#haut">OD<span>art</span></a>
+  <nav>
+    <a href="#defile">Le défilé</a>
+    <a href="#oeuvres">Œuvres</a>
+    <a href="#series">Séries</a>
+    <a href="#artiste">L'artiste</a>
+    <a href="#sur-mesure">Sur mesure</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="haut">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-texte">
+      <p class="sur-titre">Toulon — Naples · Pop art · Street art</p>
+      <h1>ODart</h1>
+      <p class="hero-accroche">Une ode à la vie, à la joie<br>et à la liberté.</p>
+      <p class="hero-intro">Digital art, mixed art, portraits et icônes de la pop culture :
+      des œuvres comme des partitions, où se mêlent rythme, émotion et mouvement,
+      entre la rade de Toulon et la lumière de Naples.</p>
+      <div class="hero-liens">
+        <a class="bouton bouton-plein" href="#defile">Voir le défilé des œuvres</a>
+        <a class="bouton" href="#sur-mesure">Commander sur mesure</a>
+      </div>
+    </div>
+    <figure class="hero-image">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/jungl" alt="JUNGL$, œuvre d'ODart : portrait féminin en collage floral" fetchpriority="high">
+      <figcaption>JUNGL$ — 2025</figcaption>
+    </figure>
+    <p class="hero-vertical" aria-hidden="true">Né en 1982 · Rade de Toulon</p>
+  </section>
+
+  <!-- CAROUSEL -->
+  <section class="defile" id="defile">
+    <div class="section-tete">
+      <p class="sur-titre">2020 — 2025</p>
+      <h2>Toute l'œuvre, en un défilé</h2>
+      <p class="section-intro">Soixante-deux pièces, des premiers dessins au crayon aux grandes
+      toiles récentes. Faites défiler, cliquez pour agrandir.</p>
+    </div>
+
+    <div class="carousel" id="carousel">
+      <div class="carousel-piste" id="carousel-piste" tabindex="0" aria-label="Carousel des œuvres d'ODart"></div>
+      <div class="carousel-barre">
+        <div class="carousel-compteur"><span id="carousel-actuel">01</span><span class="carousel-total"> / 62</span></div>
+        <div class="carousel-progression"><div id="carousel-progression-remplissage"></div></div>
+        <div class="carousel-fleches">
+          <button id="carousel-prec" type="button" aria-label="Œuvre précédente">&#8592;</button>
+          <button id="carousel-suiv" type="button" aria-label="Œuvre suivante">&#8594;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section class="oeuvres" id="oeuvres">
+    <div class="section-tete">
+      <p class="sur-titre">Catalogue</p>
+      <h2>Œuvres choisies</h2>
+      <p class="section-intro">Une sélection numérotée, façon cartels de galerie.
+      Les prix indiqués sont ceux constatés sur Artsper / Studio Tangerine ;
+      ils sont susceptibles d'évoluer. Pour les autres pièces, informations sur demande.</p>
+    </div>
+    <div class="filtres" id="filtres" role="group" aria-label="Filtrer les œuvres">
+      <button type="button" data-filtre="toutes" class="actif">Toutes</button>
+      <button type="button" data-filtre="portraits">Portraits &amp; figures</button>
+      <button type="button" data-filtre="pop">Pop &amp; street</button>
+      <button type="button" data-filtre="editions">Éditions limitées</button>
+      <button type="button" data-filtre="objets">Objets &amp; déco</button>
+    </div>
+    <div class="catalogue" id="catalogue"></div>
+  </section>
+
+  <!-- SÉRIES -->
+  <section class="series" id="series">
+    <div class="section-tete section-tete-clair">
+      <p class="sur-titre">Séries</p>
+      <h2>Des mondes qui se répondent</h2>
+    </div>
+    <div class="series-grille">
+      <article class="serie">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/women-of-the-world" alt="Women of the World, portrait encadré" loading="lazy">
+        <h3>Women of the World</h3>
+        <p>Des visages de femmes du monde entier, voilés de matière, de motifs et de
+        fragments d'ailleurs. La série la plus contemplative d'ODart.</p>
+      </article>
+      <article class="serie serie-decalee">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/masters-of-the-world" alt="Masters of the World, Scrooge sur fond d'or" loading="lazy">
+        <h3>Masters of the World</h3>
+        <p>Scrooge en maître du monde, couronné d'or et d'ironie : une satire tendre
+        du luxe, de l'argent et de ceux qui le thésaurisent.</p>
+      </article>
+      <article class="serie">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/monopoly-street" alt="Monopoly Street, édition limitée" loading="lazy">
+        <h3>Money &amp; pop icons</h3>
+        <p>Monopoly, Mickey, Donald, Basquiat, Warhol : les icônes de la pop culture
+        passées au tamis du street art et du billet de banque.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ARTISTE / ATELIER -->
+  <section class="artiste" id="artiste">
+    <div class="artiste-texte">
+      <p class="sur-titre">L'artiste</p>
+      <h2>Né sur les bords de la plus belle rade d'Europe</h2>
+      <p>ODart naît en <strong>1982</strong>, sur les bords de la rade de Toulon. Son pseudonyme
+      s'impose naturellement, formé des initiales de son nom : ODart, comme une
+      <em>ode à la vie, à la joie et à la liberté</em>.</p>
+      <blockquote>« Le monde est un poème sous le regard d'un enfant. »
+        <cite>— Marengo</cite>
+      </blockquote>
+      <p>Cette phrase résonne comme un fil conducteur dans son parcours : il aborde la
+      création avec la curiosité et la sensibilité d'un explorateur, dans un
+      émerveillement permanent face à un monde en perpétuelle mutation.</p>
+      <p><strong>Autodidacte</strong>, il délaisse costumes et conventions pour plonger dans un
+      univers qui le fascine depuis l'enfance. Porté par une passion insatiable pour le
+      cinéma, les sports, la pop culture, la géopolitique et les voyages, il s'ouvre à
+      toutes les formes d'expression : de la légèreté d'une esquisse à la densité d'une
+      toile, chaque œuvre devient une partition, une musique visuelle.</p>
+      <p>Ses œuvres sont présentées par la galerie <strong>Studio Tangerine</strong> et sur
+      <a href="https://www.artsper.com/fr/artistes-contemporains/france/92007/odart" target="_blank" rel="noopener">Artsper</a>.</p>
+    </div>
+    <div class="atelier">
+      <figure class="atelier-grand">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/atelier-mickey-chevalet" alt="Grande toile Mickey noir et blanc sur chevalet dans l'atelier" loading="lazy">
+        <figcaption>À l'atelier, une toile en cours sur le chevalet.</figcaption>
+      </figure>
+      <figure>
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/main-dessin-regard" alt="Main tenant un dessin de regard au crayon" loading="lazy">
+        <figcaption>« Dessine-moi un regard… »</figcaption>
+      </figure>
+      <figure>
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/portrait-tablette" alt="Portrait au crayon à côté de la tablette de référence" loading="lazy">
+        <figcaption>Portrait en cours, d'après modèle.</figcaption>
+      </figure>
+      <figure>
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/main-dessin-portrait" alt="Main tenant un portrait dessiné au trait" loading="lazy">
+        <figcaption>Dessin au trait, tenu à la main.</figcaption>
+      </figure>
+      <figure>
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/interieur-barils" alt="Barils décorés Chanel dans un intérieur" loading="lazy">
+        <figcaption>Les barils, pièces de décoration.</figcaption>
+      </figure>
+      <figure class="atelier-large">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/artiste-dos-veste" alt="Veste customisée portée en soirée" loading="lazy">
+        <figcaption>Customisation : une veste peinte, portée en soirée.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SUR MESURE -->
+  <section class="sur-mesure" id="sur-mesure">
+    <div class="section-tete">
+      <p class="sur-titre">Création sur mesure</p>
+      <h2>Un projet, une pièce unique</h2>
+      <p class="section-intro">Portrait, toile pop, customisation d'un objet ou d'un vêtement :
+      décrivez votre idée, le site prépare un message prêt à envoyer à l'artiste
+      via Instagram. Rien n'est transmis automatiquement.</p>
+    </div>
+    <form class="formulaire" id="formulaire-sur-mesure">
+      <label>Votre nom
+        <input type="text" id="champ-nom" autocomplete="name" placeholder="Prénom Nom">
+      </label>
+      <label>Type de création
+        <select id="champ-type">
+          <option>Toile originale</option>
+          <option>Portrait</option>
+          <option>Édition limitée</option>
+          <option>Customisation (objet, vêtement…)</option>
+          <option>Autre projet</option>
+        </select>
+      </label>
+      <label>Dimensions envisagées
+        <input type="text" id="champ-dimensions" placeholder="Ex. 80 × 80 cm">
+      </label>
+      <label class="pleine-largeur">Votre idée
+        <textarea id="champ-idee" rows="4" placeholder="Thème, couleurs, délai souhaité…"></textarea>
+      </label>
+      <div class="formulaire-actions pleine-largeur">
+        <button type="submit" class="bouton bouton-plein">Préparer le message</button>
+        <button type="button" class="bouton" id="bouton-copier" hidden>Copier le message</button>
+        <a class="bouton" href="https://www.instagram.com/odart3/" target="_blank" rel="noopener">Ouvrir Instagram</a>
+      </div>
+      <label class="pleine-largeur" id="bloc-message" hidden>Message prêt à envoyer
+        <textarea id="message-prepare" rows="6" readonly></textarea>
+      </label>
+      <p class="formulaire-note pleine-largeur" id="note-copie" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <p class="sur-titre">Contact</p>
+    <h2>Suivre &amp; acquérir</h2>
+    <div class="contact-liens">
+      <a href="https://www.instagram.com/odart3/" target="_blank" rel="noopener">
+        <span>Instagram</span><strong>@odart3</strong>
+      </a>
+      <a href="https://www.artsper.com/fr/artistes-contemporains/france/92007/odart" target="_blank" rel="noopener">
+        <span>Artsper</span><strong>Page artiste ODart</strong>
+      </a>
+    </div>
+    <p class="contact-note">Œuvres présentées par la galerie Studio Tangerine.
+    Pour toute demande d'acquisition ou de création sur mesure, contactez l'artiste via Instagram.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p class="footer-logo">OD<span>art</span></p>
+  <p>Pop art · Street art · Digital art · Mixed art — Toulon / Naples</p>
+  <p class="footer-mention">Maquette en attente de validation de l'artiste — photos issues de son compte Instagram public.</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Œuvre agrandie">
+  <button class="lightbox-fermer" id="lightbox-fermer" type="button" aria-label="Fermer">&#215;</button>
+  <figure>
+    <img id="lightbox-image" src="" alt="">
+    <figcaption>
+      <span id="lightbox-titre"></span>
+      <a id="lightbox-lien" href="#" target="_blank" rel="noopener" hidden>Voir le post Instagram</a>
+    </figcaption>
+  </figure>
+</div>
+
+</body>
+</html>
