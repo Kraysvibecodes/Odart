@@ -1,12 +1,75 @@
 /* ODart — site statique, aucune dépendance.
-   Les images sont embarquées en base64 dans assets-data-1.js … assets-data-4.js
-   (map window.ODART_IMAGES : clé -> data URI).
+   Les images sont embarquées en WebP base64 dans des chunks texte
+   (assets-hero.js chargé d'emblée ; les autres assets-*.js à la demande,
+   quand l'image approche de l'écran). Map window.ODART_IMAGES : clé -> data URI.
    Aucune donnée du visiteur n'est transmise : photo « chez vous », brief
    sur mesure et liste d'attente restent dans le navigateur. */
 (function () {
   "use strict";
   var IMAGES = window.ODART_IMAGES || {};
-  function imgSrc(cle) { return IMAGES[cle] || ""; }
+  /* Chunks d'images chargés paresseusement (clé -> fichier) */
+  var CHUNKS = {
+    "assets-atelier.js": ["oeuvres/atelier-mickey-chevalet", "oeuvres/main-dessin-regard", "oeuvres/main-dessin-portrait", "oeuvres/portrait-tablette", "oeuvres/artiste-dos-veste", "oeuvres/interieur-barils"],
+    "assets-carousel-0.js": ["carousel/04", "carousel/05", "carousel/06", "carousel/07"],
+    "assets-carousel-1.js": ["carousel/08", "carousel/09", "carousel/10", "carousel/11", "carousel/12", "carousel/13", "carousel/14", "carousel/15"],
+    "assets-carousel-2.js": ["carousel/16", "carousel/17", "carousel/18", "carousel/20", "carousel/21", "carousel/22", "carousel/23", "carousel/24"],
+    "assets-carousel-3.js": ["carousel/25", "carousel/26", "carousel/27", "carousel/28", "carousel/29", "carousel/30", "carousel/31", "carousel/32"],
+    "assets-carousel-4.js": ["carousel/33", "carousel/34", "carousel/35", "carousel/36", "carousel/37", "carousel/38", "carousel/39", "carousel/40"],
+    "assets-carousel-5.js": ["carousel/41", "carousel/42", "carousel/43", "carousel/44", "carousel/45", "carousel/46", "carousel/47", "carousel/48"],
+    "assets-carousel-6.js": ["carousel/49", "carousel/50", "carousel/51", "carousel/52", "carousel/53", "carousel/54", "carousel/55", "carousel/56"],
+    "assets-carousel-7.js": ["carousel/57", "carousel/58", "carousel/59", "carousel/60", "carousel/61", "carousel/62"],
+    "assets-oeuvres-1.js": ["oeuvres/contemplation", "oeuvres/birth-of-medusa", "oeuvres/renaissance", "oeuvres/monopoly-street", "oeuvres/women-of-the-world", "oeuvres/thousands-fight", "oeuvres/masters-of-the-world", "oeuvres/am-i-a-boy", "oeuvres/dreamer"],
+    "assets-oeuvres-2.js": ["oeuvres/not-a-liar", "oeuvres/peaky-scrooge", "oeuvres/double-trouble", "oeuvres/scrooge-daddy", "oeuvres/the-one-and-only", "oeuvres/i-need-your-money", "oeuvres/lion", "oeuvres/vuitton-scrooge", "oeuvres/barils-hermes-chanel"]
+  };
+  var CHUNK_PAR_CLE = {};
+  Object.keys(CHUNKS).forEach(function (fichier) {
+    CHUNKS[fichier].forEach(function (cle) { CHUNK_PAR_CLE[cle] = fichier; });
+  });
+  var chunksEnCours = {};
+  function chargerChunk(fichier) {
+    if (!chunksEnCours[fichier]) {
+      chunksEnCours[fichier] = new Promise(function (resolve) {
+        var script = document.createElement("script");
+        script.src = fichier;
+        script.onload = function () { IMAGES = window.ODART_IMAGES || IMAGES; resolve(); };
+        script.onerror = function () { resolve(); };
+        document.head.appendChild(script);
+      });
+    }
+    return chunksEnCours[fichier];
+  }
+  /* Renvoie une promesse de data URI pour la clé (charge le chunk si besoin) */
+  function assurerImage(cle) {
+    if (IMAGES[cle]) return Promise.resolve(IMAGES[cle]);
+    var fichier = CHUNK_PAR_CLE[cle];
+    if (!fichier) return Promise.resolve("");
+    return chargerChunk(fichier).then(function () { return IMAGES[cle] || ""; });
+  }
+  function poserImage(img, cle) {
+    img.dataset.cle = cle;
+    assurerImage(cle).then(function (src) {
+      if (src && img.dataset.cle === cle) img.src = src;
+    });
+  }
+  /* Chargement paresseux : le chunk n'est demandé que lorsque l'image
+     approche de la zone visible (700 px de marge, horizontal compris
+     pour le carousel). */
+  var observateurImages = ("IntersectionObserver" in window)
+    ? new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (entree) {
+          if (entree.isIntersecting) {
+            observateurImages.unobserve(entree.target);
+            poserImage(entree.target, entree.target.dataset.cle);
+          }
+        });
+      }, { rootMargin: "700px 700px" })
+    : null;
+  function imageDifferee(img, cle) {
+    img.dataset.cle = cle;
+    if (IMAGES[cle]) { img.src = IMAGES[cle]; return; }
+    if (observateurImages) observateurImages.observe(img);
+    else poserImage(img, cle);
+  }
   var langue = "fr";
 
   /* ---------- Textes FR / EN ---------- */
@@ -172,8 +235,7 @@
 
   /* Images statiques du HTML (hero, séries, atelier, exemples) */
   document.querySelectorAll("img[data-img]").forEach(function (img) {
-    var src = imgSrc(img.getAttribute("data-img"));
-    if (src) img.src = src;
+    imageDifferee(img, img.getAttribute("data-img"));
   });
 
   /* ---------- Lightbox ---------- */
@@ -182,7 +244,7 @@
   var lbTitre = document.getElementById("lightbox-titre");
   var lbLien = document.getElementById("lightbox-lien");
   function ouvrirLightbox(cle, titre, url) {
-    lbImage.src = imgSrc(cle);
+    poserImage(lbImage, cle);
     lbImage.alt = titre;
     lbTitre.textContent = titre;
     if (url) { lbLien.href = url; lbLien.hidden = false; }
@@ -208,7 +270,6 @@
     var figure = document.createElement("figure");
     figure.className = "slide";
     var img = document.createElement("img");
-    img.src = imgSrc(oeuvre.img);
     img.alt = oeuvre.titre + " (" + oeuvre.annee + "), œuvre d'ODart";
     if (i > 1) img.loading = "lazy";
     var legende = document.createElement("figcaption");
@@ -219,6 +280,7 @@
     legende.querySelector(".slide-titre").textContent = oeuvre.titre;
     figure.appendChild(img);
     figure.appendChild(legende);
+    imageDifferee(img, oeuvre.img);
     figure.addEventListener("click", function () {
       ouvrirLightbox(oeuvre.img, oeuvre.titre + " — " + oeuvre.annee, oeuvre.url);
     });
@@ -311,9 +373,9 @@
       var article = document.createElement("article");
       article.className = "oeuvre";
       var img = document.createElement("img");
-      img.src = imgSrc(oeuvre.img);
       img.alt = oeuvre.titre + " (" + oeuvre.annee + "), œuvre d'ODart";
       img.loading = "lazy";
+      imageDifferee(img, oeuvre.img);
       img.addEventListener("click", function () {
         ouvrirLightbox(oeuvre.img, oeuvre.titre + " — " + oeuvre.annee, null);
       });
@@ -383,7 +445,7 @@
     cvIndex = i;
     cvChoix.value = String(i);
     var oeuvre = CATALOGUE[i];
-    cvOeuvre.src = imgSrc(oeuvre.img);
+    imageDifferee(cvOeuvre, oeuvre.img);
     cvOeuvre.alt = oeuvre.titre + " (" + oeuvre.annee + ")";
     majEchelleNote();
   }
@@ -456,7 +518,7 @@
       var dateLisible = new Date(entree.date + "T12:00:00").toLocaleDateString(
         langue === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
       a.innerHTML = '<img alt="" loading="lazy"><span class="journal-date"></span><h3></h3>';
-      a.querySelector("img").src = imgSrc(entree.img);
+      imageDifferee(a.querySelector("img"), entree.img);
       a.querySelector("img").alt = entree.titre + ", œuvre d'ODart";
       a.querySelector(".journal-date").textContent = dateLisible;
       a.querySelector("h3").textContent = entree.titre;

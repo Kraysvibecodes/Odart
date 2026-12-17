@@ -18,9 +18,13 @@ artiste né en 1982 sur les bords de la rade de Toulon.
 - `js/main.js` — carousel, filtres, lightbox, projection « chez vous »
   (glisser-déplacer + échelle), journal, formulaires « message copiable »
   (aucun envoi automatique, aucune donnée transmise), i18n FR/EN
-- `assets-data-1.js` à `assets-data-4.js` — les 87 images du site embarquées
-  en base64 (data URIs), exposées via `window.ODART_IMAGES`.
+- `assets-hero.js` + `assets-carousel-*.js`, `assets-oeuvres-*.js`,
+  `assets-atelier.js` — les 87 images du site en WebP base64 (data URIs),
+  exposées via `window.ODART_IMAGES`. Seul le chunk hero est chargé d'emblée ;
+  les autres sont demandés paresseusement quand l'image approche de l'écran
+  (IntersectionObserver), pour un premier affichage léger sur mobile.
   Aucun fichier image binaire : le dépôt ne contient que du texte.
+- `favicon.svg` — monogramme OD blanc cassé / bleu profond / or.
 
 ## Déploiement Vercel
 
