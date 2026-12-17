@@ -62,7 +62,7 @@ section{padding:7rem 6vw}
 /* Carousel */
 .defile{background:linear-gradient(var(--papier),var(--papier-2));padding-left:0;padding-right:0}
 .defile .section-tete{padding:0 6vw}
-.carousel-piste{display:flex;gap:2.2rem;overflow-x:auto;scroll-snap-type:x mandatory;
+.carousel-piste{position:relative;display:flex;gap:2.2rem;overflow-x:auto;scroll-snap-type:x mandatory;
   padding:.5rem 6vw 1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .carousel-piste::-webkit-scrollbar{display:none}
 .slide{flex:0 0 min(78vw,820px);scroll-snap-align:center;cursor:zoom-in}

@@ -393,7 +393,17 @@
   }
   function allerA(index) {
     index = Math.max(0, Math.min(DEFILE.length - 1, index));
-    slides[index].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    /* Ne déplacer que la piste horizontale du carousel, jamais la page :
+       scrollIntoView ferait aussi défiler verticalement la fenêtre pour
+       ramener la slide à l'écran (bug signalé : la page revenait sur le
+       carousel à chaque avance automatique). On calcule donc la position
+       horizontale cible dans le conteneur et on défile uniquement lui. */
+    var slide = slides[index];
+    var rectPiste = piste.getBoundingClientRect();
+    var rectSlide = slide.getBoundingClientRect();
+    var gauche = piste.scrollLeft + (rectSlide.left - rectPiste.left)
+      - (piste.clientWidth - slide.offsetWidth) / 2;
+    piste.scrollTo({ left: gauche, behavior: mouvementReduit ? "auto" : "smooth" });
   }
   function majCompteur() {
     var i = indexActuel();
@@ -414,8 +424,16 @@
     if (e.key === "ArrowLeft") { e.preventDefault(); allerA(indexActuel() - 1); }
   });
   var enPause = false;
+  /* Pause aussi quand le carousel est hors de l'écran : inutile d'avancer
+     (et de charger les images) pendant que l'utilisateur lit ailleurs. */
+  var carouselVisible = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entrees) {
+      carouselVisible = entrees[0].isIntersecting;
+    }, { threshold: 0.1 }).observe(piste);
+  }
   setInterval(function () {
-    if (enPause || !lightbox.hidden || document.hidden) return;
+    if (enPause || !carouselVisible || !lightbox.hidden || document.hidden) return;
     var i = indexActuel();
     allerA(i >= DEFILE.length - 1 ? 0 : i + 1);
   }, 4500);
