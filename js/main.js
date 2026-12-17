@@ -84,11 +84,17 @@
       defileTitre: "Toute l'œuvre, en un défilé",
       defileIntro: "Soixante-deux pièces, des premiers dessins au crayon aux grandes toiles récentes. Faites défiler, cliquez pour agrandir.",
       catSurTitre: "Catalogue", catTitre: "Œuvres choisies",
-      catIntro: "Une sélection numérotée, façon cartels de galerie. Les prix indiqués sont ceux constatés sur Artsper / Studio Tangerine ; ils sont susceptibles d'évoluer. Pour les autres pièces, informations sur demande.",
+      catIntro: "Une sélection numérotée, façon cartels de galerie. Les prix indiqués sont les prix publics constatés sur Artsper et chez les galeries partenaires ; les pièces vendues sont signalées comme telles. Pour les autres, prix sur demande.",
       fToutes: "Toutes", fPortraits: "Portraits & figures", fPop: "Pop & street", fEditions: "Éditions limitées", fObjets: "Objets & déco",
       fDispo: "Disponibilité :", fTousStatuts: "Tous statuts",
       statutArtsper: "Disponible sur Artsper", statutEdition: "Édition limitée", statutDemande: "Disponibilité sur demande",
+      statutVendue: "Vendue",
       catVide: "Aucune œuvre ne correspond à ces filtres.", prixDemande: "Prix sur demande", voirChezVous: "Voir chez vous",
+      dispoSurTitre: "Prix publics", dispoTitre: "Œuvres disponibles",
+      dispoIntro: "Les œuvres proposées en galerie, avec leurs prix publics constatés sur Artsper, Artalistic et chez les galeries partenaires. Cliquez sur la source pour voir la fiche d'origine.",
+      dispoToutes: "Toutes", dispoDisponibles: "Disponibles", dispoVendues: "Vendues",
+      dispoDisponible: "Disponible", voirSur: "Voir sur",
+      dispoNote: "Prix publics constatés en décembre 2026 sur Artsper et chez les galeries partenaires (Studio Tangerine, Artalistic, ArtMajeur) ; ils sont susceptibles d'évoluer et restent à confirmer auprès de l'artiste ou de la galerie avant toute acquisition.",
       cvSurTitre: "Projection", cvTitre: "Voir l'œuvre chez vous",
       cvIntro: "Chargez une photo de votre mur, choisissez une œuvre, déplacez-la et réglez sa taille. Tout se passe dans votre navigateur : votre photo n'est envoyée nulle part.",
       cvOeuvre: "Œuvre (catalogue et défilé complet)", cvPhoto: "Photo de votre intérieur", cvImporter: "Importer une photo", cvPrendre: "Prendre une photo",
@@ -170,11 +176,17 @@
       defileTitre: "The whole body of work, in one parade",
       defileIntro: "Sixty-two pieces, from the first pencil drawings to the recent large canvases. Scroll through, click to enlarge.",
       catSurTitre: "Catalogue", catTitre: "Selected works",
-      catIntro: "A numbered selection, like gallery labels. Prices shown are those seen on Artsper / Studio Tangerine and may change. For other pieces, information on request.",
+      catIntro: "A numbered selection, like gallery labels. Prices shown are the public prices recorded on Artsper and with partner galleries; sold pieces are marked as such. For the others, price on request.",
       fToutes: "All", fPortraits: "Portraits & figures", fPop: "Pop & street", fEditions: "Limited editions", fObjets: "Objects & decor",
       fDispo: "Availability:", fTousStatuts: "All statuses",
       statutArtsper: "Available on Artsper", statutEdition: "Limited edition", statutDemande: "Availability on request",
+      statutVendue: "Sold",
       catVide: "No work matches these filters.", prixDemande: "Price on request", voirChezVous: "See it in your home",
+      dispoSurTitre: "Public prices", dispoTitre: "Available works",
+      dispoIntro: "Works offered through galleries, with their public prices recorded on Artsper, Artalistic and with partner galleries. Click the source to see the original listing.",
+      dispoToutes: "All", dispoDisponibles: "Available", dispoVendues: "Sold",
+      dispoDisponible: "Available", voirSur: "View on",
+      dispoNote: "Public prices recorded in December 2026 on Artsper and with partner galleries (Studio Tangerine, Artalistic, ArtMajeur); they may change and remain to be confirmed with the artist or the gallery before any acquisition.",
       cvSurTitre: "Preview", cvTitre: "See the work in your home",
       cvIntro: "Upload a photo of your wall, choose a work, move it and adjust its size. Everything happens in your browser: your photo is never sent anywhere.",
       cvOeuvre: "Work (catalogue and full parade)", cvPhoto: "Photo of your interior", cvImporter: "Import a photo", cvPrendre: "Take a photo",
@@ -343,7 +355,7 @@
   });
 
   /* ---------- Carousel : toute l'œuvre ---------- */
-  var DEFILE = [{"img": "carousel/00", "titre": "JUNGL$", "annee": "2025", "url": "https://www.instagram.com/p/DRhTpSKiIx1/"}, {"img": "carousel/01", "titre": "Contemplation", "annee": "2025", "url": "https://www.instagram.com/p/DPBibZ4CKGT/"}, {"img": "carousel/02", "titre": "Birth of Medusa", "annee": "2025", "url": "https://www.instagram.com/p/DF49gk9Mb_G/"}, {"img": "carousel/03", "titre": "Renaissance", "annee": "2025", "url": "https://www.instagram.com/p/DFvCVpfM007/"}, {"img": "carousel/04", "titre": "Composition figurative", "annee": "2024", "url": "https://www.instagram.com/p/DD10E2psO4I/"}, {"img": "carousel/05", "titre": "Personnage Monopoly", "annee": "2024", "url": "https://www.instagram.com/p/DCl1oqzsBnK/"}, {"img": "carousel/06", "titre": "Portrait féminin", "annee": "2024", "url": "https://www.instagram.com/p/DCl1GXzMVTn/"}, {"img": "carousel/07", "titre": "Scrooge, street art", "annee": "2024", "url": "https://www.instagram.com/p/DCl0ginMwk0/"}, {"img": "carousel/08", "titre": "Portrait aux toucans", "annee": "2024", "url": "https://www.instagram.com/p/C_aUSyTMW9R/"}, {"img": "carousel/09", "titre": "Monopoly Street — édition limitée", "annee": "2024", "url": "https://www.instagram.com/p/C7oYruVsEiO/"}, {"img": "carousel/10", "titre": "Women of the World", "annee": "2024", "url": "https://www.instagram.com/p/C7UOFY1imbJ/"}, {"img": "carousel/11", "titre": "Thousands Fight — édition limitée", "annee": "2024", "url": "https://www.instagram.com/p/C68qnyMsYCA/"}, {"img": "carousel/12", "titre": "Women of the World", "annee": "2024", "url": "https://www.instagram.com/p/C4X8fiVCqk3/"}, {"img": "carousel/13", "titre": "Masters of the World", "annee": "2024", "url": "https://www.instagram.com/p/C4WF95usYtG/"}, {"img": "carousel/14", "titre": "Masters of the World", "annee": "2024", "url": "https://www.instagram.com/p/C4WFmfmMQof/"}, {"img": "carousel/15", "titre": "Donald, pop art", "annee": "2024", "url": "https://www.instagram.com/p/C4V9TScMyvV/"}, {"img": "carousel/16", "titre": "Master of the World", "annee": "2023", "url": "https://www.instagram.com/p/Cz3rhB8McZj/"}, {"img": "carousel/17", "titre": "Master of the World", "annee": "2023", "url": "https://www.instagram.com/p/Cz3pbkDMhkp/"}, {"img": "carousel/18", "titre": "Am I a Boy?!", "annee": "2023", "url": "https://www.instagram.com/p/Ct2DlDisUQa/"}, {"img": "carousel/20", "titre": "Women of the World — Italian Eternity", "annee": "2024", "url": "https://www.instagram.com/reel/C3z2uCPsn8t/"}, {"img": "carousel/21", "titre": "Women of the World", "annee": "2023", "url": "https://www.instagram.com/reel/C1CwKVUsr1I/"}, {"img": "carousel/22", "titre": "Women of the World", "annee": "2023", "url": "https://www.instagram.com/reel/CthWNvjOgGT/"}, {"img": "carousel/23", "titre": "Portrait au crayon", "annee": "2022", "url": "https://www.instagram.com/reel/CmypgUfIjUB/"}, {"img": "carousel/24", "titre": "Dreamer", "annee": "2023", "url": "https://www.instagram.com/p/CoUv3NJMXy6/"}, {"img": "carousel/25", "titre": "Not a Liar", "annee": "2022", "url": "https://www.instagram.com/p/CmyrcMeML6l/"}, {"img": "carousel/26", "titre": "70's VS 90's", "annee": "2022", "url": "https://www.instagram.com/p/CjDCi-fMMFU/"}, {"img": "carousel/27", "titre": "Création digitale", "annee": "2022", "url": "https://www.instagram.com/p/CjBcQlQsMQa/"}, {"img": "carousel/28", "titre": "Peaky Scrooge", "annee": "2022", "url": "https://www.instagram.com/p/Cd8KRYdMKYk/"}, {"img": "carousel/29", "titre": "Double Trouble", "annee": "2022", "url": "https://www.instagram.com/p/Cbz-so-su9U/"}, {"img": "carousel/30", "titre": "Scrooge Daddy", "annee": "2022", "url": "https://www.instagram.com/p/Cbz-QgGsVuT/"}, {"img": "carousel/31", "titre": "Donald — Money", "annee": "2022", "url": "https://www.instagram.com/p/CZZhEyuM2uo/"}, {"img": "carousel/32", "titre": "Statue pop art", "annee": "2022", "url": "https://www.instagram.com/p/CYwHzyhsWdN/"}, {"img": "carousel/33", "titre": "Zeus Is Back", "annee": "2022", "url": "https://www.instagram.com/p/CYqn7k_s8LZ/"}, {"img": "carousel/34", "titre": "Selfie", "annee": "2021", "url": "https://www.instagram.com/p/CXvkuxjsLNG/"}, {"img": "carousel/35", "titre": "Mickey noir et blanc, à l'atelier", "annee": "2021", "url": "https://www.instagram.com/p/CXdnKl5Mp-a/"}, {"img": "carousel/36", "titre": "The One and Only", "annee": "2021", "url": "https://www.instagram.com/p/CXL-a1qMQuW/"}, {"img": "carousel/37", "titre": "Mickey, pop art", "annee": "2021", "url": "https://www.instagram.com/p/CWtTxa-MgLv/"}, {"img": "carousel/38", "titre": "Love Is Alchemy", "annee": "2021", "url": "https://www.instagram.com/p/CWa7z_nsj7x/"}, {"img": "carousel/39", "titre": "Portrait au crayon", "annee": "2021", "url": "https://www.instagram.com/p/CWaxONSsxCK/"}, {"img": "carousel/40", "titre": "Love Addict", "annee": "2021", "url": "https://www.instagram.com/p/CWWPoWjMir9/"}, {"img": "carousel/41", "titre": "Portrait au crayon", "annee": "2021", "url": "https://www.instagram.com/p/CWT6NK5soTU/"}, {"img": "carousel/42", "titre": "Love at the First Sight", "annee": "2021", "url": "https://www.instagram.com/p/CVx8hQoMq00/"}, {"img": "carousel/43", "titre": "So Girly", "annee": "2021", "url": "https://www.instagram.com/p/CVs5U-ssHdJ/"}, {"img": "carousel/44", "titre": "I Need Your Money", "annee": "2021", "url": "https://www.instagram.com/p/CVGgLZbMlKW/"}, {"img": "carousel/45", "titre": "Aéro Supreme Rainbow", "annee": "2021", "url": "https://www.instagram.com/p/CUu1pe-M9G9/"}, {"img": "carousel/46", "titre": "Baril Rainbow Chanel", "annee": "2021", "url": "https://www.instagram.com/p/CUu1PdQM4jq/"}, {"img": "carousel/47", "titre": "Chanel Combo", "annee": "2021", "url": "https://www.instagram.com/p/CUSwVlPMGQ-/"}, {"img": "carousel/48", "titre": "Lion", "annee": "2021", "url": "https://www.instagram.com/p/CT4bKPBslLO/"}, {"img": "carousel/49", "titre": "Joker", "annee": "2021", "url": "https://www.instagram.com/p/CTnYI4Zsii9/"}, {"img": "carousel/50", "titre": "Composition abstraite", "annee": "2021", "url": "https://www.instagram.com/p/CTaStSbs-dr/"}, {"img": "carousel/51", "titre": "Dessine-moi un regard", "annee": "2021", "url": "https://www.instagram.com/p/CSxP_11sRJl/"}, {"img": "carousel/52", "titre": "Portrait au trait", "annee": "2021", "url": "https://www.instagram.com/p/CSr9SMxsJE2/"}, {"img": "carousel/53", "titre": "Scrooge Vuitton", "annee": "2021", "url": "https://www.instagram.com/p/CPJv5lvslvk/"}, {"img": "carousel/54", "titre": "Amore, pop culture", "annee": "2021", "url": "https://www.instagram.com/p/CMF2Ohvl_Uv/"}, {"img": "carousel/55", "titre": "Scrooge sur chevalet", "annee": "2021", "url": "https://www.instagram.com/p/CL7gsE4laaE/"}, {"img": "carousel/56", "titre": "Scrooge Vuitton, fond jaune", "annee": "2021", "url": "https://www.instagram.com/p/CLuaKy9FMd6/"}, {"img": "carousel/57", "titre": "Fuck Your Love", "annee": "2021", "url": "https://www.instagram.com/p/CLhr93VFpUU/"}, {"img": "carousel/58", "titre": "Tommy Shelby, dessin", "annee": "2021", "url": "https://www.instagram.com/p/CKbvWDVl1Xj/"}, {"img": "carousel/59", "titre": "Combo Hermès vs Chanel", "annee": "2020", "url": "https://www.instagram.com/p/CIDhKOXFWIo/"}, {"img": "carousel/60", "titre": "Tommy Shelby", "annee": "2020", "url": "https://www.instagram.com/p/CHGDKAvh4-p/"}, {"img": "carousel/61", "titre": "Joker, dessin", "annee": "2020", "url": "https://www.instagram.com/p/CHGCi2rhxL7/"}, {"img": "carousel/62", "titre": "Capitalism Great Again", "annee": "2020", "url": "https://www.instagram.com/p/CHFrFHhBW6g/"}];
+  var DEFILE = [{"img": "carousel/00", "titre": "JUNGL$", "annee": "2025", "url": "https://www.instagram.com/p/DRhTpSKiIx1/"}, {"img": "carousel/01", "titre": "Contemplation", "annee": "2025", "url": "https://www.instagram.com/p/DPBibZ4CKGT/"}, {"img": "carousel/02", "titre": "Birth of Medusa", "annee": "2025", "url": "https://www.instagram.com/p/DF49gk9Mb_G/"}, {"img": "carousel/03", "titre": "Renaissance", "annee": "2025", "url": "https://www.instagram.com/p/DFvCVpfM007/"}, {"img": "carousel/04", "titre": "Composition figurative", "annee": "2024", "url": "https://www.instagram.com/p/DD10E2psO4I/"}, {"img": "carousel/05", "titre": "Personnage Monopoly", "annee": "2024", "url": "https://www.instagram.com/p/DCl1oqzsBnK/"}, {"img": "carousel/06", "titre": "Portrait féminin", "annee": "2024", "url": "https://www.instagram.com/p/DCl1GXzMVTn/"}, {"img": "carousel/07", "titre": "Scrooge, street art", "annee": "2024", "url": "https://www.instagram.com/p/DCl0ginMwk0/"}, {"img": "carousel/08", "titre": "Portrait aux toucans", "annee": "2024", "url": "https://www.instagram.com/p/C_aUSyTMW9R/"}, {"img": "carousel/09", "titre": "Monopoly Street — édition limitée", "annee": "2024", "url": "https://www.instagram.com/p/C7oYruVsEiO/"}, {"img": "carousel/10", "titre": "Women of the World", "annee": "2024", "url": "https://www.instagram.com/p/C7UOFY1imbJ/"}, {"img": "carousel/11", "titre": "Thousands Fight — édition limitée", "annee": "2024", "url": "https://www.instagram.com/p/C68qnyMsYCA/"}, {"img": "carousel/12", "titre": "Women of the World", "annee": "2024", "url": "https://www.instagram.com/p/C4X8fiVCqk3/"}, {"img": "carousel/13", "titre": "Masters of the World", "annee": "2024", "url": "https://www.instagram.com/p/C4WF95usYtG/"}, {"img": "carousel/14", "titre": "Masters of the World", "annee": "2024", "url": "https://www.instagram.com/p/C4WFmfmMQof/"}, {"img": "carousel/15", "titre": "Donald, pop art", "annee": "2024", "url": "https://www.instagram.com/p/C4V9TScMyvV/"}, {"img": "carousel/16", "titre": "Master of the World", "annee": "2023", "url": "https://www.instagram.com/p/Cz3rhB8McZj/"}, {"img": "carousel/17", "titre": "Master of the World", "annee": "2023", "url": "https://www.instagram.com/p/Cz3pbkDMhkp/"}, {"img": "carousel/18", "titre": "Am I a Boy?!", "annee": "2023", "url": "https://www.instagram.com/p/Ct2DlDisUQa/"}, {"img": "carousel/20", "titre": "Women of the World — Italian Eternity", "annee": "2024", "url": "https://www.instagram.com/reel/C3z2uCPsn8t/"}, {"img": "carousel/21", "titre": "Women of the World", "annee": "2023", "url": "https://www.instagram.com/reel/C1CwKVUsr1I/"}, {"img": "carousel/22", "titre": "Women of the World", "annee": "2023", "url": "https://www.instagram.com/reel/CthWNvjOgGT/"}, {"img": "carousel/23", "titre": "Portrait au crayon", "annee": "2022", "url": "https://www.instagram.com/reel/CmypgUfIjUB/"}, {"img": "carousel/24", "titre": "Dreamer", "annee": "2023", "url": "https://www.instagram.com/p/CoUv3NJMXy6/"}, {"img": "carousel/25", "titre": "Not a Liar", "annee": "2022", "url": "https://www.instagram.com/p/CmyrcMeML6l/"}, {"img": "carousel/26", "titre": "70's VS 90's", "annee": "2022", "url": "https://www.instagram.com/p/CjDCi-fMMFU/"}, {"img": "carousel/27", "titre": "Création digitale", "annee": "2022", "url": "https://www.instagram.com/p/CjBcQlQsMQa/"}, {"img": "carousel/28", "titre": "Peaky Scrooge", "annee": "2022", "url": "https://www.instagram.com/p/Cd8KRYdMKYk/"}, {"img": "carousel/29", "titre": "Double Trouble", "annee": "2022", "url": "https://www.instagram.com/p/Cbz-so-su9U/"}, {"img": "carousel/30", "titre": "Scrooge Daddy", "annee": "2022", "url": "https://www.instagram.com/p/Cbz-QgGsVuT/"}, {"img": "carousel/31", "titre": "Donald — Money", "annee": "2022", "url": "https://www.instagram.com/p/CZZhEyuM2uo/"}, {"img": "carousel/32", "titre": "Statue pop art", "annee": "2022", "url": "https://www.instagram.com/p/CYwHzyhsWdN/"}, {"img": "carousel/33", "titre": "Zeus Is Back", "annee": "2022", "url": "https://www.instagram.com/p/CYqn7k_s8LZ/"}, {"img": "carousel/34", "titre": "Selfie", "annee": "2021", "url": "https://www.instagram.com/p/CXvkuxjsLNG/"}, {"img": "carousel/35", "titre": "Mickey noir et blanc, à l'atelier", "annee": "2021", "url": "https://www.instagram.com/p/CXdnKl5Mp-a/"}, {"img": "carousel/36", "titre": "The One and Only", "annee": "2021", "url": "https://www.instagram.com/p/CXL-a1qMQuW/"}, {"img": "carousel/37", "titre": "Mickey, pop art", "annee": "2021", "url": "https://www.instagram.com/p/CWtTxa-MgLv/"}, {"img": "carousel/38", "titre": "Love Is Alchemy", "annee": "2021", "url": "https://www.instagram.com/p/CWa7z_nsj7x/"}, {"img": "carousel/39", "titre": "Portrait au crayon", "annee": "2021", "url": "https://www.instagram.com/p/CWaxONSsxCK/"}, {"img": "carousel/40", "titre": "Love Addict", "annee": "2021", "url": "https://www.instagram.com/p/CWWPoWjMir9/"}, {"img": "carousel/41", "titre": "Portrait au crayon", "annee": "2021", "url": "https://www.instagram.com/p/CWT6NK5soTU/"}, {"img": "carousel/42", "titre": "Love at the First Sight", "annee": "2021", "prix": "800 €", "url": "https://www.instagram.com/p/CVx8hQoMq00/"}, {"img": "carousel/43", "titre": "So Girly", "annee": "2021", "prix": "800 €", "url": "https://www.instagram.com/p/CVs5U-ssHdJ/"}, {"img": "carousel/44", "titre": "I Need Your Money", "annee": "2021", "url": "https://www.instagram.com/p/CVGgLZbMlKW/"}, {"img": "carousel/45", "titre": "Aéro Supreme Rainbow", "annee": "2021", "url": "https://www.instagram.com/p/CUu1pe-M9G9/"}, {"img": "carousel/46", "titre": "Baril Rainbow Chanel", "annee": "2021", "url": "https://www.instagram.com/p/CUu1PdQM4jq/"}, {"img": "carousel/47", "titre": "Chanel Combo", "annee": "2021", "url": "https://www.instagram.com/p/CUSwVlPMGQ-/"}, {"img": "carousel/48", "titre": "Lion", "annee": "2021", "url": "https://www.instagram.com/p/CT4bKPBslLO/"}, {"img": "carousel/49", "titre": "Joker", "annee": "2021", "url": "https://www.instagram.com/p/CTnYI4Zsii9/"}, {"img": "carousel/50", "titre": "Composition abstraite", "annee": "2021", "url": "https://www.instagram.com/p/CTaStSbs-dr/"}, {"img": "carousel/51", "titre": "Dessine-moi un regard", "annee": "2021", "url": "https://www.instagram.com/p/CSxP_11sRJl/"}, {"img": "carousel/52", "titre": "Portrait au trait", "annee": "2021", "url": "https://www.instagram.com/p/CSr9SMxsJE2/"}, {"img": "carousel/53", "titre": "Scrooge Vuitton", "annee": "2021", "url": "https://www.instagram.com/p/CPJv5lvslvk/"}, {"img": "carousel/54", "titre": "Amore, pop culture", "annee": "2021", "url": "https://www.instagram.com/p/CMF2Ohvl_Uv/"}, {"img": "carousel/55", "titre": "Scrooge sur chevalet", "annee": "2021", "url": "https://www.instagram.com/p/CL7gsE4laaE/"}, {"img": "carousel/56", "titre": "Scrooge Vuitton, fond jaune", "annee": "2021", "url": "https://www.instagram.com/p/CLuaKy9FMd6/"}, {"img": "carousel/57", "titre": "Fuck Your Love", "annee": "2021", "url": "https://www.instagram.com/p/CLhr93VFpUU/"}, {"img": "carousel/58", "titre": "Tommy Shelby, dessin", "annee": "2021", "url": "https://www.instagram.com/p/CKbvWDVl1Xj/"}, {"img": "carousel/59", "titre": "Combo Hermès vs Chanel", "annee": "2020", "url": "https://www.instagram.com/p/CIDhKOXFWIo/"}, {"img": "carousel/60", "titre": "Tommy Shelby", "annee": "2020", "url": "https://www.instagram.com/p/CHGDKAvh4-p/"}, {"img": "carousel/61", "titre": "Joker, dessin", "annee": "2020", "url": "https://www.instagram.com/p/CHGCi2rhxL7/"}, {"img": "carousel/62", "titre": "Capitalism Great Again", "annee": "2020", "url": "https://www.instagram.com/p/CHFrFHhBW6g/"}];
   var piste = document.getElementById("carousel-piste");
   var compteur = document.getElementById("carousel-actuel");
   var progression = document.getElementById("carousel-progression-remplissage");
@@ -357,7 +369,8 @@
     legende.innerHTML =
       '<span><span class="slide-numero">N° ' + String(i + 1).padStart(2, "0") + " / " + DEFILE.length + '</span><br>' +
       '<span class="slide-titre"></span></span>' +
-      '<span class="slide-annee">' + oeuvre.annee + "</span>";
+      '<span class="slide-droite"><span class="slide-annee">' + oeuvre.annee + "</span>" +
+      (oeuvre.prix ? '<span class="slide-prix">' + oeuvre.prix + "</span>" : "") + "</span>";
     legende.querySelector(".slide-titre").textContent = oeuvre.titre;
     figure.appendChild(img);
     figure.appendChild(legende);
@@ -415,9 +428,11 @@
   majCompteur();
 
   /* ---------- Catalogue avec statuts ----------
-     Statuts prudents : « artsper » seulement quand un prix Artsper est constaté,
-     « edition » quand la légende Instagram dit édition limitée, sinon « demande ».
-     Aucun « vendu » inventé. */
+     Statuts prudents : « artsper » seulement quand un prix public est constaté
+     (relevé de décembre 2026, Artsper / Artalistic / galeries partenaires),
+     « edition » quand la légende Instagram dit édition limitée,
+     « vendue » seulement quand la galerie l'indique, sinon « demande ».
+     Aucun prix inventé : sans prix public, « Prix sur demande ». */
   var CATALOGUE = [
     { img: "oeuvres/jungl", titre: "JUNGL$", annee: "2025", cat: "portraits", statut: "demande", details: "Portrait en collage floral, papillons et billets", detailsEn: "Floral collage portrait, butterflies and banknotes" },
     { img: "oeuvres/contemplation", titre: "Contemplation", annee: "2025", cat: "portraits", statut: "demande", details: "Portrait voilé, matière et lumière", detailsEn: "Veiled portrait, matter and light" },
@@ -433,8 +448,10 @@
     { img: "oeuvres/peaky-scrooge", titre: "Peaky Scrooge", annee: "2022", cat: "pop", statut: "demande", details: "Toile originale · 80 × 80 cm", detailsEn: "Original canvas · 80 × 80 cm", dims: [80, 80] },
     { img: "oeuvres/double-trouble", titre: "Double Trouble", annee: "2022", cat: "pop", statut: "artsper", details: "Technique mixte sur toile · 80 × 60 cm", detailsEn: "Mixed media on canvas · 80 × 60 cm", prix: "1 300 €", dims: [80, 60] },
     { img: "oeuvres/scrooge-daddy", titre: "Scrooge Daddy", annee: "2022", cat: "pop", statut: "artsper", details: "Aérosol et acrylique · 80 × 80 cm", detailsEn: "Spray paint and acrylic · 80 × 80 cm", prix: "1 300 €", dims: [80, 80] },
-    { img: "oeuvres/the-one-and-only", titre: "The One and Only", annee: "2021", cat: "pop", statut: "demande", details: "Acrylique sur toile · 116 × 73 cm", detailsEn: "Acrylic on canvas · 116 × 73 cm", dims: [116, 73] },
-    { img: "oeuvres/i-need-your-money", titre: "I Need Your Money", annee: "2021", cat: "pop", statut: "demande", details: "Aérosol et acrylique · 80 × 60 cm", detailsEn: "Spray paint and acrylic · 80 × 60 cm", dims: [80, 60] },
+    /* Vendue (Artsper + ArtMajeur) ; dernier prix constaté 890 USD, prix EUR non confirmé : aucun prix EUR affiché. */
+    { img: "oeuvres/the-one-and-only", titre: "The One and Only", annee: "2021", cat: "pop", statut: "vendue", details: "Acrylique sur toile · 116 × 73 cm", detailsEn: "Acrylic on canvas · 116 × 73 cm", prix: "Dernier prix constaté : 890 USD", prixEn: "Last recorded price: USD 890", dims: [116, 73] },
+    /* Vendue sur Artsper (out of stock), prix constaté 650 €. */
+    { img: "oeuvres/i-need-your-money", titre: "I Need Your Money", annee: "2021", cat: "pop", statut: "vendue", details: "Aérosol et acrylique · 80 × 60 cm", detailsEn: "Spray paint and acrylic · 80 × 60 cm", prix: "650 €", dims: [80, 60] },
     { img: "oeuvres/lion", titre: "Lion", annee: "2021", cat: "portraits", statut: "demande", details: "Portrait animalier, bleu et or", detailsEn: "Animal portrait, blue and gold" },
     { img: "oeuvres/vuitton-scrooge", titre: "Scrooge Vuitton", annee: "2021", cat: "pop", statut: "demande", details: "Pop art, luxe et dérision", detailsEn: "Pop art, luxury and irony" },
     { img: "oeuvres/barils-hermes-chanel", titre: "Barils Hermès / Chanel", annee: "2020", cat: "objets", statut: "demande", details: "Barils décorés, pièces de décoration", detailsEn: "Decorated barrels, decorative pieces" }
@@ -442,7 +459,10 @@
   var catalogue = document.getElementById("catalogue");
   var filtreCat = "toutes", filtreStatut = "tous";
   function libelleStatut(statut) {
-    return statut === "artsper" ? t("statutArtsper") : statut === "edition" ? t("statutEdition") : t("statutDemande");
+    return statut === "artsper" ? t("statutArtsper")
+      : statut === "edition" ? t("statutEdition")
+      : statut === "vendue" ? t("statutVendue")
+      : t("statutDemande");
   }
   function rendreCatalogue() {
     catalogue.innerHTML = "";
@@ -467,7 +487,7 @@
         '<p class="oeuvre-numero">N° ' + String(i + 1).padStart(2, "0") + "</p>" +
         "<h3></h3>" +
         '<p class="oeuvre-details">' + oeuvre.annee + " · " + (langue === "en" ? oeuvre.detailsEn : oeuvre.details) + "</p>" +
-        '<p class="oeuvre-prix">' + (oeuvre.prix || t("prixDemande")) + "</p>" +
+        '<p class="oeuvre-prix">' + ((langue === "en" && oeuvre.prixEn) ? oeuvre.prixEn : (oeuvre.prix || t("prixDemande"))) + "</p>" +
         '<span class="oeuvre-badge badge-' + oeuvre.statut + '">' + libelleStatut(oeuvre.statut) + "</span><br>" +
         '<a class="oeuvre-chez-vous" href="#chez-vous">' + t("voirChezVous") + "</a>";
       cartel.querySelector("h3").textContent = oeuvre.titre;
@@ -495,6 +515,86 @@
     bouton.classList.add("actif");
     filtreStatut = bouton.dataset.statut;
     rendreCatalogue();
+  });
+
+  /* ---------- Prix publics constatés (décembre 2026) ----------
+     Relevé Artsper / Artalistic / Studio Tangerine / ArtMajeur, ligne par ligne.
+     Pop'ice Givré volontairement exclue : attribuée à ODart par Artalistic mais
+     à l'artiste 2mé sur Artsper, attribution à vérifier avant affichage.
+     Money Money Money : dimensions Artsper 80 × 60 (Artalistic annonce 80 × 80,
+     prix identique). Scrooge Daddy : orthographe du site conservée (la galerie
+     écrit « Scrugge Daddy ») ; en vente 1 300 € sur Artalistic/Artsper, bien
+     qu'ArtMajeur l'indique « pas à vendre ». Prix USD affichés tels que constatés,
+     sans conversion inventée (prix EUR non confirmé). */
+  var PRIX_PUBLICS = [
+    { titre: "Old School, Mr Monopoly Tribute", annee: "", tech: "Peinture, acrylique, feuille d'or, résine · pièce unique · 125 × 94 cm encadrée", techEn: "Painting, acrylic, gold leaf, resin · unique piece · 125 × 94 cm framed", dims: "120 × 90 cm", prix: 4300, devise: "EUR", statut: "disponible", note: "3 870 € constaté en promotion Artsper", noteEn: "€3,870 recorded on promotion on Artsper", source: "Artsper", url: "https://www.artsper.com/fr/artistes-contemporains/france/92007/odart" },
+    { titre: "To Be or not to Bit", annee: "2022", tech: "Peinture, aérosol et acrylique", techEn: "Painting, spray paint and acrylic", dims: "100 × 100 cm", prix: 1500, devise: "EUR", statut: "disponible", source: "Artalistic", url: "https://www.artalistic.com/en/artistes/france/607/odart" },
+    { titre: "To Be or not to Bit", annee: "2022", tech: "Peinture", techEn: "Painting", dims: "80 × 80 cm", prix: 1300, devise: "EUR", statut: "disponible", source: "Artalistic", url: "https://www.artalistic.com/en/artistes/france/607/odart" },
+    { titre: "Not a Liar", annee: "2022", tech: "Peinture, aérosol et acrylique", techEn: "Painting, spray paint and acrylic", dims: "80 × 60 cm", prix: 1300, devise: "EUR", statut: "disponible", source: "Artsper", url: "https://www.artsper.com/fr/oeuvres-d-art-contemporain/peinture/1731465/not-a-liar" },
+    { titre: "Double Trouble", annee: "2022", tech: "Peinture, aérosol et acrylique", techEn: "Painting, spray paint and acrylic", dims: "80 × 60 cm", prix: 1300, devise: "EUR", statut: "disponible", source: "Artsper", url: "https://www.artsper.com/fr/oeuvres-d-art-contemporain/peinture/1731480/double-trouble" },
+    { titre: "Money Money Money", annee: "2022", tech: "Peinture", techEn: "Painting", dims: "80 × 60 cm", prix: 1300, devise: "EUR", statut: "disponible", source: "Artsper", url: "https://www.artsper.com/fr/galeries-d-art/france/6324/studio-tangerine?section=artwork&page=2" },
+    { titre: "Money Crash", annee: "2022", tech: "Peinture acrylique", techEn: "Acrylic painting", dims: "80 × 80 cm", prix: 1300, devise: "EUR", statut: "disponible", source: "Artsper", url: "https://www.artsper.com/fr/galeries-d-art/france/6324/studio-tangerine?section=artwork&page=2" },
+    { titre: "Scrooge Daddy", annee: "2022", tech: "Peinture, aérosol et acrylique", techEn: "Painting, spray paint and acrylic", dims: "80 × 80 cm", prix: 1300, devise: "EUR", statut: "disponible", source: "Artalistic", url: "https://www.artalistic.com/en/artistes/france/607/odart" },
+    { titre: "Money Lover", annee: "2023", tech: "Peinture acrylique", techEn: "Acrylic painting", dims: "80 × 80 cm", prix: 800, devise: "EUR", statut: "disponible", source: "Artalistic", url: "https://www.artalistic.com/en/artistes/france/607/odart" },
+    { titre: "Love at the First Sight", annee: "2021", tech: "Peinture acrylique", techEn: "Acrylic painting", dims: "80 × 80 cm", prix: 800, devise: "EUR", statut: "disponible", source: "Artsper", url: "https://www.artsper.com/us/contemporary-artworks/painting/1254660/love-at-the-first-sight" },
+    { titre: "So Girl", annee: "2021", tech: "Peinture acrylique", techEn: "Acrylic painting", dims: "80 × 80 cm", prix: 800, devise: "EUR", statut: "disponible", source: "Artsper", url: "https://www.artsper.com/fr/galeries-d-art/france/6324/studio-tangerine?section=artwork&page=2" },
+    { titre: "Love is dead", annee: "", tech: "Peinture", techEn: "Painting", dims: "80 × 80 cm", prix: 800, devise: "EUR", statut: "disponible", source: "Artsper", url: "https://www.artsper.com/fr/galeries-d-art/france/6324/studio-tangerine?section=artwork&page=2" },
+    { titre: "I Need Your Money", annee: "2021", tech: "Peinture, aérosol et acrylique", techEn: "Painting, spray paint and acrylic", dims: "80 × 60 cm", prix: 650, devise: "EUR", statut: "vendue", source: "Artsper", url: "https://www.artsper.com/fr/oeuvres-d-art-contemporain/peinture/1244019/i-need-your-money" },
+    { titre: "The One and Only", annee: "2021", tech: "Peinture acrylique", techEn: "Acrylic painting", dims: "116 × 73 cm", prix: 890, devise: "USD", statut: "vendue", note: "Dernier prix constaté, prix EUR non confirmé", noteEn: "Last recorded price, EUR price not confirmed", source: "Artsper", url: "https://www.artsper.com/fr/artistes-contemporains/france/92007/odart" },
+    { titre: "Money splash", annee: "2023", tech: "Sculpture aluminium", techEn: "Aluminium sculpture", dims: "17 × 40 cm", prix: 380, devise: "EUR", statut: "disponible", source: "Artalistic", url: "https://www.artalistic.com/en/artistes/france/607/odart" },
+    { titre: "Dream Rush", annee: "2023", tech: "Sculpture", techEn: "Sculpture", dims: "17 × 40 cm", prix: 380, devise: "EUR", statut: "disponible", source: "Artalistic", url: "https://www.artalistic.com/en/artistes/france/607/odart" },
+    { titre: "Banksy Tribute", annee: "2023", tech: "Sculpture aluminium · édition limitée de 8", techEn: "Aluminium sculpture · limited edition of 8", dims: "17 × 40 cm", prix: 380, devise: "EUR", statut: "disponible", source: "Artsper", url: "https://www.artsper.com/fr/oeuvres-d-art-contemporain/sculpture/1774584/banksy-tribute" },
+    { titre: "Oops!... I Did It Again", annee: "2022", tech: "Sculpture", techEn: "Sculpture", dims: "17 × 40 cm", prix: 380, devise: "EUR", statut: "disponible", source: "Artalistic", url: "https://www.artalistic.com/en/artistes/france/607/odart" },
+    { titre: "Illusions", annee: "2022", tech: "Sculpture, aérosol et acrylique · édition limitée de 8", techEn: "Sculpture, spray paint and acrylic · limited edition of 8", dims: "17 × 40 cm", prix: 380, devise: "EUR", statut: "disponible", source: "Artsper", url: "https://www.artsper.com/fr/oeuvres-d-art-contemporain/sculpture/1644000/illusions" },
+    { titre: "Money Lover (petit format)", titreEn: "Money Lover (small format)", annee: "2021", tech: "Peinture acrylique sur panneau", techEn: "Acrylic painting on panel", dims: "6,5 × 15 cm", dimsEn: "6.5 × 15 cm", prix: 350, devise: "EUR", statut: "disponible", source: "Artsper", url: "https://www.artsper.com/fr/galeries-d-art/france/6324/studio-tangerine?section=artwork&page=2" },
+    { titre: "Money Pac", annee: "2021", tech: "Peinture acrylique sur panneau", techEn: "Acrylic painting on panel", dims: "6,5 × 15 cm", dimsEn: "6.5 × 15 cm", prix: 488, devise: "USD", statut: "disponible", note: "Prix EUR non confirmé", noteEn: "EUR price not confirmed", source: "ArtMajeur", url: "https://www.artmajeur.com/odart?view=grid&category=pei" },
+    { titre: "What Else", annee: "2021", tech: "Peinture acrylique", techEn: "Acrylic painting", dims: "60 × 50 cm", prix: 814, devise: "USD", statut: "disponible", note: "Prix EUR non confirmé", noteEn: "EUR price not confirmed", source: "ArtMajeur", url: "https://www.artmajeur.com/odart?view=grid&category=pei" }
+  ];
+  var filtrePrix = "toutes";
+  function formaterPrix(oeuvre) {
+    if (langue === "en") {
+      var montantEn = oeuvre.prix.toLocaleString("en-US");
+      return oeuvre.devise === "USD" ? "USD " + montantEn : "€" + montantEn;
+    }
+    var montantFr = oeuvre.prix.toLocaleString("fr-FR");
+    return oeuvre.devise === "USD" ? montantFr + " USD" : montantFr + " €";
+  }
+  function rendrePrix() {
+    var grille = document.getElementById("prix-grille");
+    grille.innerHTML = "";
+    PRIX_PUBLICS.forEach(function (oeuvre, i) {
+      if (filtrePrix !== "toutes" && oeuvre.statut !== filtrePrix) return;
+      var article = document.createElement("article");
+      article.className = "prix-cartel reveal" + (oeuvre.statut === "vendue" ? " prix-vendue" : "");
+      observerRevelation(article);
+      var details = [oeuvre.annee, langue === "en" ? oeuvre.techEn : oeuvre.tech,
+        (langue === "en" && oeuvre.dimsEn) ? oeuvre.dimsEn : oeuvre.dims]
+        .filter(function (x) { return x; }).join(" · ");
+      var note = (langue === "en" && oeuvre.noteEn) ? oeuvre.noteEn : oeuvre.note;
+      article.innerHTML =
+        '<p class="oeuvre-numero">N° ' + String(i + 1).padStart(2, "0") + "</p>" +
+        "<h3></h3>" +
+        '<p class="oeuvre-details"></p>' +
+        '<p class="oeuvre-prix">' + formaterPrix(oeuvre) + "</p>" +
+        (note ? '<p class="prix-cartel-note"></p>' : "") +
+        '<span class="oeuvre-badge ' + (oeuvre.statut === "vendue" ? "badge-vendue" : "badge-artsper") + '">' +
+          (oeuvre.statut === "vendue" ? t("statutVendue") : t("dispoDisponible")) + "</span><br>" +
+        '<a class="prix-source" href="' + oeuvre.url + '" target="_blank" rel="noopener">' +
+          t("voirSur") + " " + oeuvre.source + " &#8599;</a>";
+      article.querySelector("h3").textContent =
+        (langue === "en" && oeuvre.titreEn) ? oeuvre.titreEn : oeuvre.titre;
+      article.querySelector(".oeuvre-details").textContent = details;
+      if (note) article.querySelector(".prix-cartel-note").textContent = note;
+      grille.appendChild(article);
+    });
+  }
+  document.getElementById("filtres-prix").addEventListener("click", function (e) {
+    var bouton = e.target.closest("button[data-prix-filtre]");
+    if (!bouton) return;
+    this.querySelectorAll("button").forEach(function (b) { b.classList.remove("actif"); });
+    bouton.classList.add("actif");
+    filtrePrix = bouton.dataset.prixFiltre;
+    rendrePrix();
   });
 
   /* ---------- Voir chez vous (100 % navigateur) ---------- */
@@ -768,6 +868,7 @@
     });
     bascule.innerHTML = langue === "fr" ? "FR · <span>EN</span>" : "<span>FR</span> · EN";
     rendreCatalogue();
+    rendrePrix();
     rendreJournal();
     ajouterOptionsCv();
     majEchelleNote();

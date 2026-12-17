@@ -118,8 +118,8 @@
       <p class="sur-titre" data-i18n="catSurTitre">Catalogue</p>
       <h2 data-i18n="catTitre">Œuvres choisies</h2>
       <p class="section-intro" data-i18n="catIntro">Une sélection numérotée, façon cartels de galerie.
-      Les prix indiqués sont ceux constatés sur Artsper / Studio Tangerine ;
-      ils sont susceptibles d'évoluer. Pour les autres pièces, informations sur demande.</p>
+      Les prix indiqués sont les prix publics constatés sur Artsper et chez les galeries partenaires ;
+      les pièces vendues sont signalées comme telles. Pour les autres, prix sur demande.</p>
     </div>
     <div class="filtres" id="filtres" role="group" aria-label="Filtrer les œuvres">
       <button type="button" data-filtre="toutes" class="actif" data-i18n="fToutes">Toutes</button>
@@ -134,9 +134,30 @@
       <button type="button" data-statut="artsper" data-i18n="statutArtsper">Disponible sur Artsper</button>
       <button type="button" data-statut="edition" data-i18n="statutEdition">Édition limitée</button>
       <button type="button" data-statut="demande" data-i18n="statutDemande">Disponibilité sur demande</button>
+      <button type="button" data-statut="vendue" data-i18n="statutVendue">Vendue</button>
     </div>
     <div class="catalogue" id="catalogue"></div>
     <p class="catalogue-vide" id="catalogue-vide" hidden data-i18n="catVide">Aucune œuvre ne correspond à ces filtres.</p>
+  </section>
+
+  <!-- PRIX PUBLICS / ŒUVRES DISPONIBLES -->
+  <section class="prix-publics" id="disponibles">
+    <div class="section-tete">
+      <p class="sur-titre" data-i18n="dispoSurTitre">Prix publics</p>
+      <h2 data-i18n="dispoTitre">Œuvres disponibles</h2>
+      <p class="section-intro" data-i18n="dispoIntro">Les œuvres proposées en galerie, avec leurs prix publics
+      constatés sur Artsper, Artalistic et chez les galeries partenaires. Cliquez sur la source
+      pour voir la fiche d'origine.</p>
+    </div>
+    <div class="filtres" id="filtres-prix" role="group" aria-label="Filtrer par disponibilité">
+      <button type="button" data-prix-filtre="toutes" class="actif" data-i18n="dispoToutes">Toutes</button>
+      <button type="button" data-prix-filtre="disponible" data-i18n="dispoDisponibles">Disponibles</button>
+      <button type="button" data-prix-filtre="vendue" data-i18n="dispoVendues">Vendues</button>
+    </div>
+    <div class="prix-grille" id="prix-grille"></div>
+    <p class="prix-note" data-i18n="dispoNote">Prix publics constatés en décembre 2026 sur Artsper et chez les
+    galeries partenaires (Studio Tangerine, Artalistic, ArtMajeur) ; ils sont susceptibles d'évoluer
+    et restent à confirmer auprès de l'artiste ou de la galerie avant toute acquisition.</p>
   </section>
 
   <!-- VOIR CHEZ VOUS -->

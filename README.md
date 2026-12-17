@@ -10,7 +10,9 @@ artiste né en 1982 sur les bords de la rade de Toulon.
 ## Contenu
 
 - `index.html` — page unique (hero, carousel des 62 œuvres, catalogue filtrable
-  avec statuts de disponibilité prudents, « Voir chez vous » (import ou prise de photo directe, choix parmi les 62 œuvres,
+  avec statuts de disponibilité prudents, grille des prix publics constatés
+  en décembre 2026 sur Artsper / Artalistic / galeries partenaires, filtrable
+  disponibles/vendues, « Voir chez vous » (import ou prise de photo directe, choix parmi les 62 œuvres,
   cadre noir ou sans cadre, pincement tactile ; photo traitée uniquement
   dans le navigateur), effets de défilement sobres (révélations, parallaxe
   douce, en-tête condensé, progression de lecture, compteurs), séries, artiste/atelier, galeries et
@@ -43,5 +45,6 @@ ou servir le dossier : `python3 -m http.server`.
 ## Note
 
 Maquette en attente de validation de l'artiste. Les photos proviennent de son
-compte Instagram public ; les prix affichés sont ceux constatés sur
-Artsper / Studio Tangerine et sont susceptibles d'évoluer.
+compte Instagram public ; les prix affichés sont les prix publics constatés
+en décembre 2026 sur Artsper et chez les galeries partenaires, susceptibles
+d'évoluer et à confirmer auprès de l'artiste ou de la galerie.

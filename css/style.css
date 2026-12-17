@@ -303,3 +303,21 @@ body{overflow-x:hidden}
   .reveal{opacity:1;translate:none;transition:none}
   .nav,#progression-lecture{transition:none}
 }
+
+/* ---------- Prix publics / œuvres disponibles ---------- */
+.slide-droite{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem}
+.slide-prix{font-family:var(--serif);font-size:1.15rem;color:var(--bleu)}
+.oeuvre-badge.badge-vendue{background:transparent;border-color:var(--gris);color:var(--gris)}
+.prix-publics{background:linear-gradient(var(--papier),#fdfaf3)}
+.prix-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem}
+.prix-cartel{border-top:1px solid rgba(176,141,79,.45);padding-top:1rem}
+.prix-cartel h3{font-size:1.45rem;margin:.25rem 0 .15rem}
+.prix-cartel-note{font-size:.84rem;color:var(--gris);font-style:italic;margin-top:.2rem}
+.prix-cartel.prix-vendue .oeuvre-prix{color:var(--gris)}
+.prix-source{display:inline-block;margin-top:.7rem;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:600;color:var(--bleu);text-decoration:none;border-bottom:1px solid var(--or);padding-bottom:.15rem}
+.prix-source:hover{color:var(--or)}
+.prix-note{margin-top:3rem;max-width:760px;color:#55606c;font-size:.92rem;
+  border-top:1px solid rgba(176,141,79,.45);padding-top:1.4rem}
+@media(max-width:980px){.prix-grille{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.prix-grille{grid-template-columns:1fr}}
