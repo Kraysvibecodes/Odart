@@ -267,3 +267,39 @@ footer{background:var(--bleu-profond);color:#c7cfda;text-align:center;padding:4r
 body{overflow-x:hidden}
 .cv-controles select,.cv-controles input,.formulaire input,.formulaire select,.formulaire textarea,
 .newsletter-formulaire input,.newsletter-message textarea{max-width:100%}
+
+/* ---------- Effets de défilement + photos artiste + chez vous renforcé ---------- */
+#progression-lecture{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;
+  background:linear-gradient(90deg,var(--or),var(--or-clair));transform:scaleX(0);transform-origin:left}
+.nav{transition:padding .3s ease,box-shadow .3s ease}
+.nav.compacte{padding:.55rem 6vw;box-shadow:0 10px 30px rgba(12,42,71,.10)}
+.reveal{opacity:0;translate:0 26px;transition:opacity .8s ease,translate .8s ease}
+.reveal.visible{opacity:1;translate:0 0}
+.hero-stats{display:flex;gap:2.6rem;flex-wrap:wrap;margin-top:2.2rem}
+.hero-stats p{display:flex;flex-direction:column}
+.hero-stats strong{font-family:var(--serif);font-weight:500;font-size:1.9rem;color:var(--bleu-profond);line-height:1.1}
+.hero-stats span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--or);font-weight:600}
+.hero-image{overflow:visible}
+.hero-image img,.atelier-portrait img,.journal-une img{will-change:transform}
+.atelier .atelier-portrait img{object-position:center 28%}
+.journal-une{margin-bottom:3rem}
+.journal-une img{width:100%;height:min(58vh,560px);object-fit:cover;object-position:center 30%}
+.journal-une figcaption{display:flex;gap:1.2rem;align-items:baseline;flex-wrap:wrap;
+  border-top:1px solid rgba(176,141,79,.45);margin-top:1rem;padding-top:.9rem}
+.journal-une figcaption span{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);font-weight:600}
+.journal-une figcaption strong{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--bleu-profond)}
+.cv-photo-choix,.cv-cadre-choix{display:flex;flex-direction:column;gap:.7rem}
+.cv-photo-titre{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--bleu-profond)}
+.cv-photo-boutons{display:flex;gap:.7rem;flex-wrap:wrap}
+.cv-photo-boutons .bouton{text-align:center;flex:1;min-width:9.5rem}
+.cv-photo-boutons .bouton.actif{background:var(--bleu);color:var(--papier)}
+.cv-photo-note{color:#55606c;font-size:.88rem}
+.cv-oeuvre{border:10px solid #14181d;outline:none;background:#14181d;
+  box-shadow:0 22px 44px rgba(12,42,71,.42),0 4px 10px rgba(12,42,71,.30);touch-action:none}
+.cv-oeuvre.sans-cadre{border:none;background:transparent;
+  box-shadow:0 16px 36px rgba(12,42,71,.38),0 3px 8px rgba(12,42,71,.25)}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;translate:none;transition:none}
+  .nav,#progression-lecture{transition:none}
+}

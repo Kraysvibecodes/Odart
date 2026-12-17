@@ -9,7 +9,7 @@
   var IMAGES = window.ODART_IMAGES || {};
   /* Chunks d'images chargés paresseusement (clé -> fichier) */
   var CHUNKS = {
-    "assets-atelier.js": ["oeuvres/atelier-mickey-chevalet", "oeuvres/main-dessin-regard", "oeuvres/main-dessin-portrait", "oeuvres/portrait-tablette", "oeuvres/artiste-dos-veste", "oeuvres/interieur-barils"],
+    "assets-atelier.js": ["oeuvres/atelier-mickey-chevalet", "oeuvres/main-dessin-regard", "oeuvres/main-dessin-portrait", "oeuvres/portrait-tablette", "oeuvres/artiste-dos-veste", "oeuvres/interieur-barils", "oeuvres/artiste-atelier-1", "oeuvres/artiste-atelier-2"],
     "assets-carousel-0.js": ["carousel/04", "carousel/05", "carousel/06", "carousel/07"],
     "assets-carousel-1.js": ["carousel/08", "carousel/09", "carousel/10", "carousel/11", "carousel/12", "carousel/13", "carousel/14", "carousel/15"],
     "assets-carousel-2.js": ["carousel/16", "carousel/17", "carousel/18", "carousel/20", "carousel/21", "carousel/22", "carousel/23", "carousel/24"],
@@ -91,9 +91,12 @@
       catVide: "Aucune œuvre ne correspond à ces filtres.", prixDemande: "Prix sur demande", voirChezVous: "Voir chez vous",
       cvSurTitre: "Projection", cvTitre: "Voir l'œuvre chez vous",
       cvIntro: "Chargez une photo de votre mur, choisissez une œuvre, déplacez-la et réglez sa taille. Tout se passe dans votre navigateur : votre photo n'est envoyée nulle part.",
-      cvOeuvre: "Œuvre", cvPhoto: "Photo de votre mur", cvRetirer: "Retirer la photo", cvTaille: "Taille de l'œuvre",
+      cvOeuvre: "Œuvre (catalogue et défilé complet)", cvPhoto: "Photo de votre intérieur", cvImporter: "Importer une photo", cvPrendre: "Prendre une photo",
+      cvPhotoNote: "Depuis votre galerie, ou directement avec l'appareil photo. La photo reste dans votre navigateur.",
+      cvCadre: "Cadre", cvCadreNoir: "Cadre noir", cvSansCadre: "Sans cadre",
+      cvRetirer: "Retirer la photo", cvTaille: "Taille de l'œuvre",
       cvLargeurMur: "Largeur du mur photographié (cm, pour l'échelle)",
-      cvAide: "Glissez l'œuvre sur la photo pour la placer. Sans photo, un mur neutre de démonstration est utilisé.",
+      cvAide: "Glissez l'œuvre sur la photo pour la placer, pincez à deux doigts pour la redimensionner. Sans photo, un mur neutre de démonstration est utilisé.",
       cvEchelleConnue: function (titre, l, h, affiche) { return titre + " mesure " + l + " × " + h + " cm. À l'écran, elle occupe environ " + affiche + " cm de large sur votre mur : ajustez le curseur jusqu'à approcher " + l + " cm pour une échelle fidèle."; },
       cvEchelleInconnue: function (titre, affiche) { return "Dimensions de " + titre + " non connues : à l'écran, elle occupe environ " + affiche + " cm de large sur votre mur (échelle indicative, à confirmer avec l'artiste)."; },
       seriesSurTitre: "Séries", seriesTitre: "Des mondes qui se répondent",
@@ -106,6 +109,11 @@
       artP2: "Cette phrase résonne comme un fil conducteur dans son parcours : il aborde la création avec la curiosité et la sensibilité d'un explorateur, dans un émerveillement permanent face à un monde en perpétuelle mutation.",
       artP3: "<strong>Autodidacte</strong>, il délaisse costumes et conventions pour plonger dans un univers qui le fascine depuis l'enfance. Porté par une passion insatiable pour le cinéma, les sports, la pop culture, la géopolitique et les voyages, il s'ouvre à toutes les formes d'expression : de la légèreté d'une esquisse à la densité d'une toile, chaque œuvre devient une partition, une musique visuelle.",
       artP4: "Ses œuvres sont présentées par la galerie <strong>Studio Tangerine</strong> et sur <a href=\"https://www.artsper.com/fr/artistes-contemporains/france/92007/odart\" target=\"_blank\" rel=\"noopener\">Artsper</a>.",
+      atelier0: "ODart dans son atelier, entouré de ses toiles.", atelier7: "Deux autres grandes toiles, présentées à l'atelier.",
+      atelierAlt0: "ODart debout dans son atelier entre deux grandes toiles encadrées, Scrooge pilote et personnage Monopoly",
+      atelierAlt7: "ODart dans son atelier entre deux grandes toiles Scrooge encadrées, haut-de-forme et keffieh vert",
+      journalUneDate: "À l'atelier", journalUneTitre: "Entre ses toiles, les dernières grandes pièces",
+      statOeuvres: "œuvres en défilé", statNaissance: "né à Toulon", statPeriode: "cinq ans de création",
       atelier1: "À l'atelier, une toile en cours sur le chevalet.", atelier2: "« Dessine-moi un regard… »",
       atelier3: "Portrait en cours, d'après modèle.", atelier4: "Dessin au trait, tenu à la main.",
       atelier5: "Les barils, pièces de décoration.", atelier6: "Customisation : une veste peinte, portée en soirée.",
@@ -169,9 +177,12 @@
       catVide: "No work matches these filters.", prixDemande: "Price on request", voirChezVous: "See it in your home",
       cvSurTitre: "Preview", cvTitre: "See the work in your home",
       cvIntro: "Upload a photo of your wall, choose a work, move it and adjust its size. Everything happens in your browser: your photo is never sent anywhere.",
-      cvOeuvre: "Work", cvPhoto: "Photo of your wall", cvRetirer: "Remove photo", cvTaille: "Size of the work",
+      cvOeuvre: "Work (catalogue and full parade)", cvPhoto: "Photo of your interior", cvImporter: "Import a photo", cvPrendre: "Take a photo",
+      cvPhotoNote: "From your gallery, or straight from the camera. The photo stays in your browser.",
+      cvCadre: "Frame", cvCadreNoir: "Black frame", cvSansCadre: "No frame",
+      cvRetirer: "Remove photo", cvTaille: "Size of the work",
       cvLargeurMur: "Width of the photographed wall (cm, for scale)",
-      cvAide: "Drag the work over the photo to place it. Without a photo, a neutral demonstration wall is used.",
+      cvAide: "Drag the work over the photo to place it, pinch with two fingers to resize it. Without a photo, a neutral demonstration wall is used.",
       cvEchelleConnue: function (titre, l, h, affiche) { return titre + " measures " + l + " × " + h + " cm. On screen it spans about " + affiche + " cm on your wall: adjust the slider until it approaches " + l + " cm for a true-to-life scale."; },
       cvEchelleInconnue: function (titre, affiche) { return "Dimensions of " + titre + " are not known: on screen it spans about " + affiche + " cm on your wall (indicative scale, to confirm with the artist)."; },
       seriesSurTitre: "Series", seriesTitre: "Worlds that answer one another",
@@ -184,6 +195,11 @@
       artP2: "That line runs through his journey like a guiding thread: he approaches creation with the curiosity and sensitivity of an explorer, in permanent wonder at a world in perpetual change.",
       artP3: "<strong>Self-taught</strong>, he left suits and conventions behind to dive into a world that has fascinated him since childhood. Driven by an insatiable passion for cinema, sport, pop culture, geopolitics and travel, he embraces every form of expression: from the lightness of a sketch to the density of a canvas, each work becomes a score, a visual music.",
       artP4: "His works are presented by the <strong>Studio Tangerine</strong> gallery and on <a href=\"https://www.artsper.com/fr/artistes-contemporains/france/92007/odart\" target=\"_blank\" rel=\"noopener\">Artsper</a>.",
+      atelier0: "ODart in his studio, surrounded by his canvases.", atelier7: "Two more large canvases, presented in the studio.",
+      atelierAlt0: "ODart standing in his studio between two large framed canvases, pilot Scrooge and a Monopoly character",
+      atelierAlt7: "ODart in his studio between two large framed Scrooge canvases, top hat and green keffiyeh",
+      journalUneDate: "In the studio", journalUneTitre: "Among his canvases, the latest large pieces",
+      statOeuvres: "works in the parade", statNaissance: "born in Toulon", statPeriode: "five years of creation",
       atelier1: "In the studio, a canvas in progress on the easel.", atelier2: "\u201CDraw me a gaze…\u201D",
       atelier3: "Portrait in progress, from a model.", atelier4: "Line drawing, held in hand.",
       atelier5: "The barrels, decorative pieces.", atelier6: "Customisation: a painted jacket, worn for an evening out.",
@@ -260,6 +276,71 @@
   document.getElementById("lightbox-fermer").addEventListener("click", fermerLightbox);
   lightbox.addEventListener("click", function (e) { if (e.target === lightbox) fermerLightbox(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lightbox.hidden) fermerLightbox(); });
+
+
+  /* ---------- Effets de défilement (sobres, une seule fois) ---------- */
+  var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var observateurRevelation = ("IntersectionObserver" in window && !mouvementReduit)
+    ? new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (entree) {
+          if (entree.isIntersecting) {
+            entree.target.classList.add("visible");
+            observateurRevelation.unobserve(entree.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" })
+    : null;
+  function observerRevelation(el) {
+    if (!el) return;
+    if (observateurRevelation) observateurRevelation.observe(el);
+    else el.classList.add("visible");
+  }
+  document.querySelectorAll(".section-tete, .serie, .atelier figure, .galerie-carte, .reassurance article, .sm-exemples figure, .sm-etapes li, .journal-une, .artiste-texte, .expositions").forEach(function (el, i) {
+    el.classList.add("reveal");
+    el.style.transitionDelay = ((i % 3) * 90) + "ms";
+    observerRevelation(el);
+  });
+  /* En-tête condensé + filet de progression + parallaxe douce */
+  var nav = document.querySelector(".nav");
+  var progression = document.getElementById("progression-lecture");
+  var parallaxes = mouvementReduit ? [] : Array.prototype.slice.call(
+    document.querySelectorAll(".hero-image img, .atelier-portrait img, .journal-une img"));
+  var scrollEnAttente = false;
+  function majScroll() {
+    scrollEnAttente = false;
+    var y = window.scrollY || 0;
+    nav.classList.toggle("compacte", y > 60);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progression.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+    parallaxes.forEach(function (img) {
+      var r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var centre = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      img.style.transform = "translateY(" + (centre * -18).toFixed(1) + "px) scale(1.07)";
+    });
+  }
+  window.addEventListener("scroll", function () {
+    if (!scrollEnAttente) { scrollEnAttente = true; requestAnimationFrame(majScroll); }
+  }, { passive: true });
+  majScroll();
+  /* Compteurs animés du hero */
+  document.querySelectorAll("[data-compteur]").forEach(function (el) {
+    var cible = parseInt(el.getAttribute("data-compteur"), 10);
+    if (mouvementReduit || !("IntersectionObserver" in window)) { el.textContent = cible; return; }
+    var obs = new IntersectionObserver(function (entrees) {
+      if (!entrees[0].isIntersecting) return;
+      obs.disconnect();
+      var debut = null, duree = 1200, depart = cible > 500 ? cible - 44 : 0;
+      function pas(ts) {
+        if (!debut) debut = ts;
+        var p = Math.min(1, (ts - debut) / duree);
+        el.textContent = Math.round(depart + (cible - depart) * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(pas);
+      }
+      requestAnimationFrame(pas);
+    }, { threshold: 0.4 });
+    obs.observe(el);
+  });
 
   /* ---------- Carousel : toute l'œuvre ---------- */
   var DEFILE = [{"img": "carousel/00", "titre": "JUNGL$", "annee": "2025", "url": "https://www.instagram.com/p/DRhTpSKiIx1/"}, {"img": "carousel/01", "titre": "Contemplation", "annee": "2025", "url": "https://www.instagram.com/p/DPBibZ4CKGT/"}, {"img": "carousel/02", "titre": "Birth of Medusa", "annee": "2025", "url": "https://www.instagram.com/p/DF49gk9Mb_G/"}, {"img": "carousel/03", "titre": "Renaissance", "annee": "2025", "url": "https://www.instagram.com/p/DFvCVpfM007/"}, {"img": "carousel/04", "titre": "Composition figurative", "annee": "2024", "url": "https://www.instagram.com/p/DD10E2psO4I/"}, {"img": "carousel/05", "titre": "Personnage Monopoly", "annee": "2024", "url": "https://www.instagram.com/p/DCl1oqzsBnK/"}, {"img": "carousel/06", "titre": "Portrait féminin", "annee": "2024", "url": "https://www.instagram.com/p/DCl1GXzMVTn/"}, {"img": "carousel/07", "titre": "Scrooge, street art", "annee": "2024", "url": "https://www.instagram.com/p/DCl0ginMwk0/"}, {"img": "carousel/08", "titre": "Portrait aux toucans", "annee": "2024", "url": "https://www.instagram.com/p/C_aUSyTMW9R/"}, {"img": "carousel/09", "titre": "Monopoly Street — édition limitée", "annee": "2024", "url": "https://www.instagram.com/p/C7oYruVsEiO/"}, {"img": "carousel/10", "titre": "Women of the World", "annee": "2024", "url": "https://www.instagram.com/p/C7UOFY1imbJ/"}, {"img": "carousel/11", "titre": "Thousands Fight — édition limitée", "annee": "2024", "url": "https://www.instagram.com/p/C68qnyMsYCA/"}, {"img": "carousel/12", "titre": "Women of the World", "annee": "2024", "url": "https://www.instagram.com/p/C4X8fiVCqk3/"}, {"img": "carousel/13", "titre": "Masters of the World", "annee": "2024", "url": "https://www.instagram.com/p/C4WF95usYtG/"}, {"img": "carousel/14", "titre": "Masters of the World", "annee": "2024", "url": "https://www.instagram.com/p/C4WFmfmMQof/"}, {"img": "carousel/15", "titre": "Donald, pop art", "annee": "2024", "url": "https://www.instagram.com/p/C4V9TScMyvV/"}, {"img": "carousel/16", "titre": "Master of the World", "annee": "2023", "url": "https://www.instagram.com/p/Cz3rhB8McZj/"}, {"img": "carousel/17", "titre": "Master of the World", "annee": "2023", "url": "https://www.instagram.com/p/Cz3pbkDMhkp/"}, {"img": "carousel/18", "titre": "Am I a Boy?!", "annee": "2023", "url": "https://www.instagram.com/p/Ct2DlDisUQa/"}, {"img": "carousel/20", "titre": "Women of the World — Italian Eternity", "annee": "2024", "url": "https://www.instagram.com/reel/C3z2uCPsn8t/"}, {"img": "carousel/21", "titre": "Women of the World", "annee": "2023", "url": "https://www.instagram.com/reel/C1CwKVUsr1I/"}, {"img": "carousel/22", "titre": "Women of the World", "annee": "2023", "url": "https://www.instagram.com/reel/CthWNvjOgGT/"}, {"img": "carousel/23", "titre": "Portrait au crayon", "annee": "2022", "url": "https://www.instagram.com/reel/CmypgUfIjUB/"}, {"img": "carousel/24", "titre": "Dreamer", "annee": "2023", "url": "https://www.instagram.com/p/CoUv3NJMXy6/"}, {"img": "carousel/25", "titre": "Not a Liar", "annee": "2022", "url": "https://www.instagram.com/p/CmyrcMeML6l/"}, {"img": "carousel/26", "titre": "70's VS 90's", "annee": "2022", "url": "https://www.instagram.com/p/CjDCi-fMMFU/"}, {"img": "carousel/27", "titre": "Création digitale", "annee": "2022", "url": "https://www.instagram.com/p/CjBcQlQsMQa/"}, {"img": "carousel/28", "titre": "Peaky Scrooge", "annee": "2022", "url": "https://www.instagram.com/p/Cd8KRYdMKYk/"}, {"img": "carousel/29", "titre": "Double Trouble", "annee": "2022", "url": "https://www.instagram.com/p/Cbz-so-su9U/"}, {"img": "carousel/30", "titre": "Scrooge Daddy", "annee": "2022", "url": "https://www.instagram.com/p/Cbz-QgGsVuT/"}, {"img": "carousel/31", "titre": "Donald — Money", "annee": "2022", "url": "https://www.instagram.com/p/CZZhEyuM2uo/"}, {"img": "carousel/32", "titre": "Statue pop art", "annee": "2022", "url": "https://www.instagram.com/p/CYwHzyhsWdN/"}, {"img": "carousel/33", "titre": "Zeus Is Back", "annee": "2022", "url": "https://www.instagram.com/p/CYqn7k_s8LZ/"}, {"img": "carousel/34", "titre": "Selfie", "annee": "2021", "url": "https://www.instagram.com/p/CXvkuxjsLNG/"}, {"img": "carousel/35", "titre": "Mickey noir et blanc, à l'atelier", "annee": "2021", "url": "https://www.instagram.com/p/CXdnKl5Mp-a/"}, {"img": "carousel/36", "titre": "The One and Only", "annee": "2021", "url": "https://www.instagram.com/p/CXL-a1qMQuW/"}, {"img": "carousel/37", "titre": "Mickey, pop art", "annee": "2021", "url": "https://www.instagram.com/p/CWtTxa-MgLv/"}, {"img": "carousel/38", "titre": "Love Is Alchemy", "annee": "2021", "url": "https://www.instagram.com/p/CWa7z_nsj7x/"}, {"img": "carousel/39", "titre": "Portrait au crayon", "annee": "2021", "url": "https://www.instagram.com/p/CWaxONSsxCK/"}, {"img": "carousel/40", "titre": "Love Addict", "annee": "2021", "url": "https://www.instagram.com/p/CWWPoWjMir9/"}, {"img": "carousel/41", "titre": "Portrait au crayon", "annee": "2021", "url": "https://www.instagram.com/p/CWT6NK5soTU/"}, {"img": "carousel/42", "titre": "Love at the First Sight", "annee": "2021", "url": "https://www.instagram.com/p/CVx8hQoMq00/"}, {"img": "carousel/43", "titre": "So Girly", "annee": "2021", "url": "https://www.instagram.com/p/CVs5U-ssHdJ/"}, {"img": "carousel/44", "titre": "I Need Your Money", "annee": "2021", "url": "https://www.instagram.com/p/CVGgLZbMlKW/"}, {"img": "carousel/45", "titre": "Aéro Supreme Rainbow", "annee": "2021", "url": "https://www.instagram.com/p/CUu1pe-M9G9/"}, {"img": "carousel/46", "titre": "Baril Rainbow Chanel", "annee": "2021", "url": "https://www.instagram.com/p/CUu1PdQM4jq/"}, {"img": "carousel/47", "titre": "Chanel Combo", "annee": "2021", "url": "https://www.instagram.com/p/CUSwVlPMGQ-/"}, {"img": "carousel/48", "titre": "Lion", "annee": "2021", "url": "https://www.instagram.com/p/CT4bKPBslLO/"}, {"img": "carousel/49", "titre": "Joker", "annee": "2021", "url": "https://www.instagram.com/p/CTnYI4Zsii9/"}, {"img": "carousel/50", "titre": "Composition abstraite", "annee": "2021", "url": "https://www.instagram.com/p/CTaStSbs-dr/"}, {"img": "carousel/51", "titre": "Dessine-moi un regard", "annee": "2021", "url": "https://www.instagram.com/p/CSxP_11sRJl/"}, {"img": "carousel/52", "titre": "Portrait au trait", "annee": "2021", "url": "https://www.instagram.com/p/CSr9SMxsJE2/"}, {"img": "carousel/53", "titre": "Scrooge Vuitton", "annee": "2021", "url": "https://www.instagram.com/p/CPJv5lvslvk/"}, {"img": "carousel/54", "titre": "Amore, pop culture", "annee": "2021", "url": "https://www.instagram.com/p/CMF2Ohvl_Uv/"}, {"img": "carousel/55", "titre": "Scrooge sur chevalet", "annee": "2021", "url": "https://www.instagram.com/p/CL7gsE4laaE/"}, {"img": "carousel/56", "titre": "Scrooge Vuitton, fond jaune", "annee": "2021", "url": "https://www.instagram.com/p/CLuaKy9FMd6/"}, {"img": "carousel/57", "titre": "Fuck Your Love", "annee": "2021", "url": "https://www.instagram.com/p/CLhr93VFpUU/"}, {"img": "carousel/58", "titre": "Tommy Shelby, dessin", "annee": "2021", "url": "https://www.instagram.com/p/CKbvWDVl1Xj/"}, {"img": "carousel/59", "titre": "Combo Hermès vs Chanel", "annee": "2020", "url": "https://www.instagram.com/p/CIDhKOXFWIo/"}, {"img": "carousel/60", "titre": "Tommy Shelby", "annee": "2020", "url": "https://www.instagram.com/p/CHGDKAvh4-p/"}, {"img": "carousel/61", "titre": "Joker, dessin", "annee": "2020", "url": "https://www.instagram.com/p/CHGCi2rhxL7/"}, {"img": "carousel/62", "titre": "Capitalism Great Again", "annee": "2020", "url": "https://www.instagram.com/p/CHFrFHhBW6g/"}];
@@ -371,7 +452,8 @@
       if (filtreStatut !== "tous" && oeuvre.statut !== filtreStatut) return;
       visibles++;
       var article = document.createElement("article");
-      article.className = "oeuvre";
+      article.className = "oeuvre reveal";
+      observerRevelation(article);
       var img = document.createElement("img");
       img.alt = oeuvre.titre + " (" + oeuvre.annee + "), œuvre d'ODart";
       img.loading = "lazy";
@@ -425,38 +507,70 @@
   var cvMurPhoto = document.getElementById("cv-mur-photo");
   var cvMurDemo = document.getElementById("cv-mur-demo");
   var cvFichier = document.getElementById("cv-fichier");
+  var cvPhotoDirecte = document.getElementById("cv-photo-directe");
   var cvRetirer = document.getElementById("cv-retirer-photo");
-  var cvIndex = 10; /* Not a Liar, dimensions connues */
-  CATALOGUE.forEach(function (oeuvre, i) {
-    var option = document.createElement("option");
-    option.value = i;
-    option.textContent = oeuvre.titre + " (" + oeuvre.annee + ")" + (oeuvre.dims ? " — " + oeuvre.dims[0] + " × " + oeuvre.dims[1] + " cm" : "");
-    cvChoix.appendChild(option);
-  });
+  var cvCourante = null;
+  /* Choix : les 19 du catalogue, puis les 62 du défilé complet */
+  function ajouterOptionsCv() {
+    cvChoix.innerHTML = "";
+    var groupeCat = document.createElement("optgroup");
+    groupeCat.label = langue === "en" ? "Catalogue" : "Catalogue";
+    CATALOGUE.forEach(function (oeuvre, i) {
+      var option = document.createElement("option");
+      option.value = "c:" + i;
+      option.textContent = oeuvre.titre + " (" + oeuvre.annee + ")" + (oeuvre.dims ? " — " + oeuvre.dims[0] + " × " + oeuvre.dims[1] + " cm" : "");
+      groupeCat.appendChild(option);
+    });
+    cvChoix.appendChild(groupeCat);
+    var groupeDefile = document.createElement("optgroup");
+    groupeDefile.label = langue === "en" ? "Full parade (62 works)" : "Défilé complet (62 œuvres)";
+    DEFILE.forEach(function (oeuvre, i) {
+      var option = document.createElement("option");
+      option.value = "d:" + i;
+      option.textContent = oeuvre.titre + " (" + oeuvre.annee + ")";
+      groupeDefile.appendChild(option);
+    });
+    cvChoix.appendChild(groupeDefile);
+    if (cvCourante) cvChoix.value = cvCourante.valeur;
+  }
+  function dimsConnues(titre) {
+    for (var i = 0; i < CATALOGUE.length; i++) {
+      if (CATALOGUE[i].titre === titre && CATALOGUE[i].dims) return CATALOGUE[i].dims;
+    }
+    return null;
+  }
   function majEchelleNote() {
-    var oeuvre = CATALOGUE[cvIndex];
+    if (!cvCourante) return;
     var mur = parseFloat(cvLargeurMur.value) || 300;
     var affiche = Math.round(mur * parseFloat(cvEchelle.value) / 100);
-    cvNote.textContent = oeuvre.dims
-      ? t("cvEchelleConnue")(oeuvre.titre, oeuvre.dims[0], oeuvre.dims[1], affiche)
-      : t("cvEchelleInconnue")(oeuvre.titre, affiche);
+    cvNote.textContent = cvCourante.dims
+      ? t("cvEchelleConnue")(cvCourante.titre, cvCourante.dims[0], cvCourante.dims[1], affiche)
+      : t("cvEchelleInconnue")(cvCourante.titre, affiche);
   }
-  function choisirOeuvreChezVous(i) {
-    cvIndex = i;
-    cvChoix.value = String(i);
-    var oeuvre = CATALOGUE[i];
+  function poserOeuvreChezVous(valeur, oeuvre) {
+    cvCourante = { valeur: valeur, img: oeuvre.img, titre: oeuvre.titre, annee: oeuvre.annee,
+                   dims: oeuvre.dims || dimsConnues(oeuvre.titre) };
+    cvChoix.value = valeur;
     imageDifferee(cvOeuvre, oeuvre.img);
     cvOeuvre.alt = oeuvre.titre + " (" + oeuvre.annee + ")";
     majEchelleNote();
   }
-  cvChoix.addEventListener("change", function () { choisirOeuvreChezVous(parseInt(this.value, 10)); });
+  function choisirOeuvreChezVous(i) { poserOeuvreChezVous("c:" + i, CATALOGUE[i]); }
+  cvChoix.addEventListener("change", function () {
+    var parts = this.value.split(":");
+    var i = parseInt(parts[1], 10);
+    if (parts[0] === "d") poserOeuvreChezVous(this.value, DEFILE[i]);
+    else choisirOeuvreChezVous(i);
+  });
   cvEchelle.addEventListener("input", function () {
     cvOeuvre.style.width = this.value + "%";
     majEchelleNote();
   });
   cvLargeurMur.addEventListener("input", majEchelleNote);
-  cvFichier.addEventListener("change", function () {
-    var fichier = this.files && this.files[0];
+  /* Import depuis la galerie OU photo prise directement : même traitement,
+     tout reste dans le navigateur. */
+  function chargerPhotoMur(champ) {
+    var fichier = champ.files && champ.files[0];
     if (!fichier) return;
     var lecteur = new FileReader();
     lecteur.onload = function () {
@@ -466,24 +580,58 @@
       cvRetirer.hidden = false;
     };
     lecteur.readAsDataURL(fichier);
-  });
+  }
+  cvFichier.addEventListener("change", function () { chargerPhotoMur(this); });
+  cvPhotoDirecte.addEventListener("change", function () { chargerPhotoMur(this); });
   cvRetirer.addEventListener("click", function () {
     cvMurPhoto.src = "";
     cvMurPhoto.hidden = true;
     cvMurDemo.hidden = false;
     cvRetirer.hidden = true;
     cvFichier.value = "";
+    cvPhotoDirecte.value = "";
   });
-  /* Glisser-déplacer (souris + tactile) */
+  /* Cadre noir / sans cadre */
+  var boutonCadreNoir = document.getElementById("cv-cadre-noir");
+  var boutonSansCadre = document.getElementById("cv-sans-cadre");
+  function majCadre(avecCadre) {
+    cvOeuvre.classList.toggle("sans-cadre", !avecCadre);
+    boutonCadreNoir.classList.toggle("actif", avecCadre);
+    boutonSansCadre.classList.toggle("actif", !avecCadre);
+  }
+  boutonCadreNoir.addEventListener("click", function () { majCadre(true); });
+  boutonSansCadre.addEventListener("click", function () { majCadre(false); });
+  /* Glisser-déplacer (un doigt / souris) + pincement à deux doigts */
+  var pointeurs = {};
   var glissement = null;
+  var pincement = null;
   cvOeuvre.addEventListener("pointerdown", function (e) {
-    var scene = cvScene.getBoundingClientRect();
-    var boite = cvOeuvre.getBoundingClientRect();
-    glissement = { dx: e.clientX - boite.left, dy: e.clientY - boite.top, scene: scene };
+    pointeurs[e.pointerId] = { x: e.clientX, y: e.clientY };
     cvOeuvre.setPointerCapture(e.pointerId);
+    var ids = Object.keys(pointeurs);
+    if (ids.length === 2) {
+      var a = pointeurs[ids[0]], b = pointeurs[ids[1]];
+      pincement = { distance: Math.hypot(a.x - b.x, a.y - b.y), largeur: parseFloat(cvEchelle.value) };
+      glissement = null;
+    } else {
+      var boite = cvOeuvre.getBoundingClientRect();
+      glissement = { dx: e.clientX - boite.left, dy: e.clientY - boite.top };
+    }
     e.preventDefault();
   });
   cvOeuvre.addEventListener("pointermove", function (e) {
+    if (!pointeurs[e.pointerId]) return;
+    pointeurs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pointeurs);
+    if (pincement && ids.length === 2) {
+      var a = pointeurs[ids[0]], b = pointeurs[ids[1]];
+      var ratio = Math.hypot(a.x - b.x, a.y - b.y) / pincement.distance;
+      var largeur = Math.max(12, Math.min(85, pincement.largeur * ratio));
+      cvEchelle.value = largeur;
+      cvOeuvre.style.width = largeur + "%";
+      majEchelleNote();
+      return;
+    }
     if (!glissement) return;
     var scene = cvScene.getBoundingClientRect();
     var x = (e.clientX - glissement.dx - scene.left) / scene.width * 100;
@@ -494,8 +642,13 @@
     cvOeuvre.style.top = y + "%";
   });
   ["pointerup", "pointercancel"].forEach(function (evt) {
-    cvOeuvre.addEventListener(evt, function () { glissement = null; });
+    cvOeuvre.addEventListener(evt, function (e) {
+      delete pointeurs[e.pointerId];
+      if (Object.keys(pointeurs).length < 2) pincement = null;
+      if (Object.keys(pointeurs).length === 0) glissement = null;
+    });
   });
+  ajouterOptionsCv();
 
   /* ---------- Journal d'atelier : posts récents ---------- */
   var JOURNAL = [
@@ -511,7 +664,8 @@
     grille.innerHTML = "";
     JOURNAL.forEach(function (entree) {
       var a = document.createElement("a");
-      a.className = "journal-entree";
+      a.className = "journal-entree reveal";
+      observerRevelation(a);
       a.href = entree.url;
       a.target = "_blank";
       a.rel = "noopener";
@@ -609,9 +763,13 @@
     document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
       el.placeholder = t(el.getAttribute("data-i18n-ph"));
     });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      el.alt = t(el.getAttribute("data-i18n-alt"));
+    });
     bascule.innerHTML = langue === "fr" ? "FR · <span>EN</span>" : "<span>FR</span> · EN";
     rendreCatalogue();
     rendreJournal();
+    ajouterOptionsCv();
     majEchelleNote();
   }
   bascule.addEventListener("click", function () {
@@ -619,6 +777,6 @@
     appliquerLangue();
   });
 
-  choisirOeuvreChezVous(cvIndex);
+  choisirOeuvreChezVous(10); /* Not a Liar, dimensions connues */
   appliquerLangue();
 })();
