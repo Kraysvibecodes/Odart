@@ -9,15 +9,26 @@ artiste né en 1982 sur les bords de la rade de Toulon.
 
 ## Contenu
 
-- `index.html` — page unique (hero, carousel des 62 œuvres, catalogue filtrable
-  avec statuts de disponibilité prudents, grille des prix publics constatés
-  en décembre 2026 sur Artsper / Artalistic / galeries partenaires, filtrable
-  disponibles/vendues, « Voir chez vous » (import ou prise de photo directe, choix parmi les 62 œuvres,
-  cadre noir ou sans cadre, pincement tactile ; photo traitée uniquement
-  dans le navigateur), effets de défilement sobres (révélations, parallaxe
-  douce, en-tête condensé, progression de lecture, compteurs), séries, artiste/atelier, galeries et
-  réassurance achat, journal d'atelier, création sur mesure avec brief guidé,
-  liste d'attente sans envoi, contact, bascule FR/EN)
+- `index.html` — Accueil : hero, carousel des 62 œuvres, aperçus catalogue/prix
+  et artiste, portes vers les autres pages
+- `oeuvres.html` — catalogue filtrable 19 œuvres avec statuts de disponibilité
+  prudents, grille des prix publics constatés en décembre 2026 sur Artsper /
+  Artalistic / galeries partenaires (filtrable disponibles/vendues), séries
+- `chez-vous.html` — « Voir chez vous » (import ou prise de photo directe,
+  choix parmi les 62 œuvres, cadre noir ou sans cadre, pincement tactile ;
+  photo traitée uniquement dans le navigateur ; œuvre présélectionnable
+  via `?oeuvre=c:N` ou `?oeuvre=d:N`)
+- `artiste.html` — biographie, photos d'atelier, journal d'atelier
+- `galeries.html` — galeries et plateformes, expositions, réassurance achat
+  (certificat / encadrement / livraison)
+- `sur-mesure.html` — création sur mesure avec brief guidé, contact,
+  liste d'attente sans envoi
+- `sitemap.xml`, `robots.txt` — référencement des six pages
+- Navigation commune (page active marquée, menu mobile), pied de page commun,
+  bascule FR/EN sur chaque page avec choix conservé (localStorage), effets de
+  défilement sobres (révélations, parallaxe douce, en-tête condensé,
+  progression de lecture, compteurs). Les anciennes ancres de la version
+  monopage (`#oeuvres`, `#chez-vous`…) redirigent vers les nouvelles pages.
 - `css/style.css` — direction éditoriale blanc cassé / bleu profond / or
 - `js/main.js` — carousel, filtres, lightbox, projection « chez vous »
   (glisser-déplacer + échelle), journal, formulaires « message copiable »

@@ -71,11 +71,23 @@
     else poserImage(img, cle);
   }
   var langue = "fr";
+  try {
+    var langueSauvee = window.localStorage.getItem("odart-langue");
+    if (langueSauvee === "en" || langueSauvee === "fr") langue = langueSauvee;
+  } catch (e) { /* stockage indisponible : français par défaut */ }
 
   /* ---------- Textes FR / EN ---------- */
   var T = {
     fr: {
-      navDefile: "Le défilé", navOeuvres: "Œuvres", navChezVous: "Chez vous", navArtiste: "L'artiste", navSurMesure: "Sur mesure",
+      navAccueil: "Accueil", navDefile: "Le défilé", navOeuvres: "Œuvres", navChezVous: "Chez vous", navArtiste: "L'artiste", navGaleries: "Galeries", navSurMesure: "Sur mesure",
+      apercuOeuvresTitre: "Œuvres choisies & disponibles",
+      apercuOeuvresIntro: "Dix-neuf pièces numérotées façon cartels de galerie, et les œuvres proposées en galerie avec leurs prix publics constatés sur Artsper. Les pièces vendues sont signalées comme telles.",
+      apercuOeuvresBouton: "Voir le catalogue et les prix",
+      apercuArtisteBouton: "Découvrir l'artiste et son journal",
+      apercuPagesSurTitre: "Explorer", apercuPagesTitre: "Le site, en quelques portes",
+      apercuChezVous: "Importez ou prenez une photo de votre intérieur et accrochez-y une œuvre, à la bonne échelle.",
+      apercuGaleries: "Studio Tangerine, Artsper, Artalistic : galeries, expositions et conditions d'acquisition.",
+      apercuSurMesure: "Portrait, toile pop ou customisation : décrivez votre idée, le message à l'artiste se prépare tout seul.",
       heroSurTitre: "Toulon — Naples · Pop art · Street art",
       heroAccroche: "Une ode à la vie, à la joie<br>et à la liberté.",
       heroIntro: "Digital art, mixed art, portraits et icônes de la pop culture : des œuvres comme des partitions, où se mêlent rythme, émotion et mouvement, entre la rade de Toulon et la lumière de Naples.",
@@ -167,7 +179,15 @@
       lbLien: "Voir le post Instagram"
     },
     en: {
-      navDefile: "The parade", navOeuvres: "Works", navChezVous: "In your home", navArtiste: "The artist", navSurMesure: "Bespoke",
+      navAccueil: "Home", navDefile: "The parade", navOeuvres: "Works", navChezVous: "In your home", navArtiste: "The artist", navGaleries: "Galleries", navSurMesure: "Bespoke",
+      apercuOeuvresTitre: "Selected & available works",
+      apercuOeuvresIntro: "Nineteen numbered pieces in the manner of gallery labels, plus the works offered through galleries with their public prices recorded on Artsper. Sold pieces are marked as such.",
+      apercuOeuvresBouton: "See the catalogue and prices",
+      apercuArtisteBouton: "Discover the artist and his journal",
+      apercuPagesSurTitre: "Explore", apercuPagesTitre: "The site, through a few doors",
+      apercuChezVous: "Import or take a photo of your interior and hang a work on it, at the right scale.",
+      apercuGaleries: "Studio Tangerine, Artsper, Artalistic: galleries, exhibitions and acquisition terms.",
+      apercuSurMesure: "Portrait, pop canvas or customisation: describe your idea and the message to the artist writes itself.",
       heroSurTitre: "Toulon — Naples · Pop art · Street art",
       heroAccroche: "An ode to life, to joy<br>and to freedom.",
       heroIntro: "Digital art, mixed art, portraits and pop-culture icons: works like musical scores, where rhythm, emotion and movement intertwine, between the harbour of Toulon and the light of Naples.",
@@ -261,6 +281,36 @@
   };
   function t(cle) { return T[langue][cle] || T.fr[cle] || cle; }
 
+  /* Anciennes ancres de la version monopage : rediriger vers la bonne page */
+  (function () {
+    var page = window.location.pathname.split("/").pop() || "index.html";
+    if (page !== "index.html" && page !== "") return;
+    var ancres = { "#oeuvres": "oeuvres.html", "#disponibles": "oeuvres.html#disponibles",
+      "#series": "oeuvres.html#series", "#chez-vous": "chez-vous.html",
+      "#artiste": "artiste.html", "#journal": "artiste.html#journal",
+      "#galeries": "galeries.html", "#sur-mesure": "sur-mesure.html", "#contact": "sur-mesure.html#contact" };
+    var cible = ancres[window.location.hash];
+    if (cible) window.location.replace(cible);
+  })();
+
+  /* Menu mobile */
+  var burger = document.getElementById("nav-burger");
+  var menuNav = document.getElementById("nav-menu");
+  if (burger && menuNav) {
+    burger.addEventListener("click", function () {
+      var ouvert = menuNav.classList.toggle("ouvert");
+      burger.setAttribute("aria-expanded", ouvert ? "true" : "false");
+      burger.classList.toggle("ouvert", ouvert);
+    });
+    menuNav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) {
+        menuNav.classList.remove("ouvert");
+        burger.classList.remove("ouvert");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   /* Images statiques du HTML (hero, séries, atelier, exemples) */
   document.querySelectorAll("img[data-img]").forEach(function (img) {
     imageDifferee(img, img.getAttribute("data-img"));
@@ -272,6 +322,7 @@
   var lbTitre = document.getElementById("lightbox-titre");
   var lbLien = document.getElementById("lightbox-lien");
   function ouvrirLightbox(cle, titre, url) {
+    if (!lightbox || !lbImage) return;
     poserImage(lbImage, cle);
     lbImage.alt = titre;
     lbTitre.textContent = titre;
@@ -281,13 +332,15 @@
     document.body.style.overflow = "hidden";
   }
   function fermerLightbox() {
+    if (!lightbox) return;
     lightbox.hidden = true;
     lbImage.src = "";
     document.body.style.overflow = "";
   }
-  document.getElementById("lightbox-fermer").addEventListener("click", fermerLightbox);
-  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) fermerLightbox(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lightbox.hidden) fermerLightbox(); });
+  var lbFermer = document.getElementById("lightbox-fermer");
+  if (lbFermer) lbFermer.addEventListener("click", fermerLightbox);
+  if (lightbox) lightbox.addEventListener("click", function (e) { if (e.target === lightbox) fermerLightbox(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lightbox && !lightbox.hidden) fermerLightbox(); });
 
 
   /* ---------- Effets de défilement (sobres, une seule fois) ---------- */
@@ -307,7 +360,7 @@
     if (observateurRevelation) observateurRevelation.observe(el);
     else el.classList.add("visible");
   }
-  document.querySelectorAll(".section-tete, .serie, .atelier figure, .galerie-carte, .reassurance article, .sm-exemples figure, .sm-etapes li, .journal-une, .artiste-texte, .expositions").forEach(function (el, i) {
+  document.querySelectorAll(".section-tete, .serie, .atelier figure, .galerie-carte, .reassurance article, .sm-exemples figure, .sm-etapes li, .journal-une, .artiste-texte, .expositions, .apercu-grille figure, .apercu-artiste-photo, .apercu-artiste-texte").forEach(function (el, i) {
     el.classList.add("reveal");
     el.style.transitionDelay = ((i % 3) * 90) + "ms";
     observerRevelation(el);
@@ -321,9 +374,9 @@
   function majScroll() {
     scrollEnAttente = false;
     var y = window.scrollY || 0;
-    nav.classList.toggle("compacte", y > 60);
+    if (nav) nav.classList.toggle("compacte", y > 60);
     var max = document.documentElement.scrollHeight - window.innerHeight;
-    progression.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+    if (progression) progression.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
     parallaxes.forEach(function (img) {
       var r = img.parentElement.getBoundingClientRect();
       if (r.bottom < 0 || r.top > window.innerHeight) return;
@@ -359,6 +412,7 @@
   var piste = document.getElementById("carousel-piste");
   var compteur = document.getElementById("carousel-actuel");
   var progression = document.getElementById("carousel-progression-remplissage");
+  if (piste && compteur && progression) {
   DEFILE.forEach(function (oeuvre, i) {
     var figure = document.createElement("figure");
     figure.className = "slide";
@@ -433,7 +487,7 @@
     }, { threshold: 0.1 }).observe(piste);
   }
   setInterval(function () {
-    if (enPause || !carouselVisible || !lightbox.hidden || document.hidden) return;
+    if (enPause || !carouselVisible || (lightbox && !lightbox.hidden) || document.hidden) return;
     var i = indexActuel();
     allerA(i >= DEFILE.length - 1 ? 0 : i + 1);
   }, 4500);
@@ -444,6 +498,7 @@
     piste.addEventListener(evt, function () { enPause = false; }, { passive: true });
   });
   majCompteur();
+  }
 
   /* ---------- Catalogue avec statuts ----------
      Statuts prudents : « artsper » seulement quand un prix public est constaté
@@ -483,6 +538,7 @@
       : t("statutDemande");
   }
   function rendreCatalogue() {
+    if (!catalogue) return;
     catalogue.innerHTML = "";
     var visibles = 0;
     CATALOGUE.forEach(function (oeuvre, i) {
@@ -507,18 +563,21 @@
         '<p class="oeuvre-details">' + oeuvre.annee + " · " + (langue === "en" ? oeuvre.detailsEn : oeuvre.details) + "</p>" +
         '<p class="oeuvre-prix">' + ((langue === "en" && oeuvre.prixEn) ? oeuvre.prixEn : (oeuvre.prix || t("prixDemande"))) + "</p>" +
         '<span class="oeuvre-badge badge-' + oeuvre.statut + '">' + libelleStatut(oeuvre.statut) + "</span><br>" +
-        '<a class="oeuvre-chez-vous" href="#chez-vous">' + t("voirChezVous") + "</a>";
+        '<a class="oeuvre-chez-vous" href="chez-vous.html?oeuvre=c:' + i + '">' + t("voirChezVous") + "</a>";
       cartel.querySelector("h3").textContent = oeuvre.titre;
-      cartel.querySelector(".oeuvre-chez-vous").addEventListener("click", function () {
-        choisirOeuvreChezVous(i);
+      cartel.querySelector(".oeuvre-chez-vous").addEventListener("click", function (e) {
+        if (document.getElementById("cv-scene")) { e.preventDefault(); choisirOeuvreChezVous(i); }
+        /* sinon, le lien mène à chez-vous.html avec l'œuvre présélectionnée */
       });
       article.appendChild(img);
       article.appendChild(cartel);
       catalogue.appendChild(article);
     });
-    document.getElementById("catalogue-vide").hidden = visibles > 0;
+    var vide = document.getElementById("catalogue-vide");
+    if (vide) vide.hidden = visibles > 0;
   }
-  document.getElementById("filtres").addEventListener("click", function (e) {
+  var filtresCat = document.getElementById("filtres");
+  if (filtresCat) filtresCat.addEventListener("click", function (e) {
     var bouton = e.target.closest("button[data-filtre]");
     if (!bouton) return;
     this.querySelectorAll("button").forEach(function (b) { b.classList.remove("actif"); });
@@ -526,7 +585,8 @@
     filtreCat = bouton.dataset.filtre;
     rendreCatalogue();
   });
-  document.getElementById("filtres-statut").addEventListener("click", function (e) {
+  var filtresStatut = document.getElementById("filtres-statut");
+  if (filtresStatut) filtresStatut.addEventListener("click", function (e) {
     var bouton = e.target.closest("button[data-statut]");
     if (!bouton) return;
     this.querySelectorAll("button").forEach(function (b) { b.classList.remove("actif"); });
@@ -579,6 +639,7 @@
   }
   function rendrePrix() {
     var grille = document.getElementById("prix-grille");
+    if (!grille) return;
     grille.innerHTML = "";
     PRIX_PUBLICS.forEach(function (oeuvre, i) {
       if (filtrePrix !== "toutes" && oeuvre.statut !== filtrePrix) return;
@@ -606,7 +667,8 @@
       grille.appendChild(article);
     });
   }
-  document.getElementById("filtres-prix").addEventListener("click", function (e) {
+  var filtresPrix = document.getElementById("filtres-prix");
+  if (filtresPrix) filtresPrix.addEventListener("click", function (e) {
     var bouton = e.target.closest("button[data-prix-filtre]");
     if (!bouton) return;
     this.querySelectorAll("button").forEach(function (b) { b.classList.remove("actif"); });
@@ -630,6 +692,7 @@
   var cvCourante = null;
   /* Choix : les 19 du catalogue, puis les 62 du défilé complet */
   function ajouterOptionsCv() {
+    if (!cvChoix) return;
     cvChoix.innerHTML = "";
     var groupeCat = document.createElement("optgroup");
     groupeCat.label = langue === "en" ? "Catalogue" : "Catalogue";
@@ -658,7 +721,7 @@
     return null;
   }
   function majEchelleNote() {
-    if (!cvCourante) return;
+    if (!cvCourante || !cvNote || !cvLargeurMur || !cvEchelle) return;
     var mur = parseFloat(cvLargeurMur.value) || 300;
     var affiche = Math.round(mur * parseFloat(cvEchelle.value) / 100);
     cvNote.textContent = cvCourante.dims
@@ -666,6 +729,7 @@
       : t("cvEchelleInconnue")(cvCourante.titre, affiche);
   }
   function poserOeuvreChezVous(valeur, oeuvre) {
+    if (!cvScene || !oeuvre) return;
     cvCourante = { valeur: valeur, img: oeuvre.img, titre: oeuvre.titre, annee: oeuvre.annee,
                    dims: oeuvre.dims || dimsConnues(oeuvre.titre) };
     cvChoix.value = valeur;
@@ -674,6 +738,7 @@
     majEchelleNote();
   }
   function choisirOeuvreChezVous(i) { poserOeuvreChezVous("c:" + i, CATALOGUE[i]); }
+  if (cvScene) {
   cvChoix.addEventListener("change", function () {
     var parts = this.value.split(":");
     var i = parseInt(parts[1], 10);
@@ -767,6 +832,7 @@
     });
   });
   ajouterOptionsCv();
+  }
 
   /* ---------- Journal d'atelier : posts récents ---------- */
   var JOURNAL = [
@@ -779,6 +845,7 @@
   ];
   function rendreJournal() {
     var grille = document.getElementById("journal-grille");
+    if (!grille) return;
     grille.innerHTML = "";
     JOURNAL.forEach(function (entree) {
       var a = document.createElement("a");
@@ -814,7 +881,7 @@
       zone.select(); document.execCommand("copy"); fait();
     }
   }
-  formulaire.addEventListener("submit", function (e) {
+  if (formulaire) formulaire.addEventListener("submit", function (e) {
     e.preventDefault();
     var nom = document.getElementById("champ-nom").value.trim();
     var type = document.getElementById("champ-type").value;
@@ -848,7 +915,7 @@
     boutonCopier.hidden = false;
     noteCopie.textContent = t("msgPrepare");
   });
-  boutonCopier.addEventListener("click", function () { copierTexte(messagePrepare, noteCopie); });
+  if (boutonCopier) boutonCopier.addEventListener("click", function () { copierTexte(messagePrepare, noteCopie); });
 
   /* ---------- Liste d'attente : aucun envoi, message préparé ---------- */
   var formulaireNl = document.getElementById("formulaire-newsletter");
@@ -856,7 +923,7 @@
   var messageNl = document.getElementById("message-nl");
   var boutonCopierNl = document.getElementById("bouton-copier-nl");
   var noteNl = document.getElementById("note-nl");
-  formulaireNl.addEventListener("submit", function (e) {
+  if (formulaireNl) formulaireNl.addEventListener("submit", function (e) {
     e.preventDefault();
     var email = document.getElementById("champ-email").value.trim();
     messageNl.value = langue === "en"
@@ -866,7 +933,7 @@
     boutonCopierNl.hidden = false;
     noteNl.textContent = t("nlPrepare");
   });
-  boutonCopierNl.addEventListener("click", function () { copierTexte(messageNl, noteNl); });
+  if (boutonCopierNl) boutonCopierNl.addEventListener("click", function () { copierTexte(messageNl, noteNl); });
 
   /* ---------- Bascule FR / EN ---------- */
   var bascule = document.getElementById("bascule-langue");
@@ -884,18 +951,31 @@
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
       el.alt = t(el.getAttribute("data-i18n-alt"));
     });
-    bascule.innerHTML = langue === "fr" ? "FR · <span>EN</span>" : "<span>FR</span> · EN";
+    if (bascule) bascule.innerHTML = langue === "fr" ? "FR · <span>EN</span>" : "<span>FR</span> · EN";
     rendreCatalogue();
     rendrePrix();
     rendreJournal();
     ajouterOptionsCv();
     majEchelleNote();
   }
-  bascule.addEventListener("click", function () {
+  if (bascule) bascule.addEventListener("click", function () {
     langue = langue === "fr" ? "en" : "fr";
+    try { window.localStorage.setItem("odart-langue", langue); } catch (e) {}
     appliquerLangue();
   });
 
-  choisirOeuvreChezVous(10); /* Not a Liar, dimensions connues */
+  /* Œuvre présélectionnée via ?oeuvre=c:10 ou ?oeuvre=d:3 (lien du catalogue),
+     sinon Not a Liar, dimensions connues. Uniquement sur chez-vous.html. */
+  if (document.getElementById("cv-scene")) {
+    var param = null;
+    try { param = new URLSearchParams(window.location.search).get("oeuvre"); } catch (e) {}
+    var m = param && param.match(/^([cd]):(\d+)$/);
+    if (m && m[1] === "d" && DEFILE[+m[2]]) poserOeuvreChezVous(param, DEFILE[+m[2]]);
+    else if (m && CATALOGUE[+m[2]]) choisirOeuvreChezVous(+m[2]);
+    else choisirOeuvreChezVous(10);
+  }
   appliquerLangue();
+  /* appliquerLangue reconstruit les options du sélecteur : reposer l'œuvre choisie */
+  if (cvCourante) poserOeuvreChezVous(cvCourante.valeur,
+    cvCourante.valeur.charAt(0) === "d" ? DEFILE[+cvCourante.valeur.slice(2)] : CATALOGUE[+cvCourante.valeur.slice(2)]);
 })();

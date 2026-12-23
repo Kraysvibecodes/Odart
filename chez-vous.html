@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voir l'œuvre chez vous — ODart</title>
+<meta name="description" content="Visualisez une œuvre d'ODart sur votre mur : importez ou prenez une photo de votre intérieur, choisissez parmi 62 œuvres, réglez cadre et taille. Tout se passe dans votre navigateur.">
+<link rel="canonical" href="https://odart.vercel.app/chez-vous.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0c2a47">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ODart">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Voir l'œuvre chez vous — ODart">
+<meta property="og:description" content="Visualisez une œuvre d'ODart sur votre mur : importez ou prenez une photo de votre intérieur, choisissez parmi 62 œuvres, réglez cadre et taille. Tout se passe dans votre navigateur.">
+<meta property="og:url" content="https://odart.vercel.app/chez-vous.html">
+<meta property="og:image" content="https://studiotangerine.fr/cdn/shop/collections/LVpicsou_1200x1200.jpg?v=1634053111">
+<meta property="og:image:alt" content="Œuvre d'ODart présentée par la galerie Studio Tangerine">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Voir l'œuvre chez vous — ODart">
+<meta name="twitter:description" content="Visualisez une œuvre d'ODart sur votre mur : importez ou prenez une photo de votre intérieur, choisissez parmi 62 œuvres, réglez cadre et taille. Tout se passe dans votre navigateur.">
+<meta name="twitter:image" content="https://studiotangerine.fr/cdn/shop/collections/LVpicsou_1200x1200.jpg?v=1634053111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="assets-hero.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+<div id="progression-lecture" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav-logo" href="index.html">OD<span>art</span></a>
+  <nav id="nav-menu">
+    <a href="index.html" data-i18n="navAccueil">Accueil</a>
+    <a href="oeuvres.html" data-i18n="navOeuvres">Œuvres</a>
+    <a href="chez-vous.html" data-i18n="navChezVous" class="actif" aria-current="page">Chez vous</a>
+    <a href="artiste.html" data-i18n="navArtiste">L'artiste</a>
+    <a href="galeries.html" data-i18n="navGaleries">Galeries</a>
+    <a href="sur-mesure.html" data-i18n="navSurMesure">Sur mesure</a>
+  </nav>
+  <div class="nav-actions">
+    <button type="button" id="bascule-langue" class="bascule-langue" aria-label="Switch language / Changer de langue">FR · <span>EN</span></button>
+    <button type="button" id="nav-burger" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="haut">
+
+<!-- VOIR CHEZ VOUS -->
+  <section class="chez-vous" id="chez-vous">
+    <div class="section-tete">
+      <p class="sur-titre" data-i18n="cvSurTitre">Projection</p>
+      <h2 data-i18n="cvTitre">Voir l'œuvre chez vous</h2>
+      <p class="section-intro" data-i18n="cvIntro">Chargez une photo de votre mur, choisissez une œuvre, déplacez-la
+      et réglez sa taille. Tout se passe dans votre navigateur : votre photo n'est envoyée nulle part.</p>
+    </div>
+    <div class="cv-grille">
+      <div class="cv-scene" id="cv-scene">
+        <img class="cv-mur-photo" id="cv-mur-photo" alt="" hidden>
+        <div class="cv-mur-demo" id="cv-mur-demo" aria-hidden="true">
+          <span class="cv-canape"></span>
+        </div>
+        <img class="cv-oeuvre" id="cv-oeuvre" alt="" draggable="false">
+      </div>
+      <div class="cv-controles">
+        <label><span data-i18n="cvOeuvre">Œuvre</span>
+          <select id="cv-choix"></select>
+        </label>
+        <div class="cv-photo-choix">
+          <span class="cv-photo-titre" data-i18n="cvPhoto">Photo de votre intérieur</span>
+          <div class="cv-photo-boutons">
+            <label class="bouton" for="cv-fichier" data-i18n="cvImporter">Importer une photo</label>
+            <label class="bouton bouton-plein" for="cv-photo-directe" data-i18n="cvPrendre">Prendre une photo</label>
+          </div>
+          <input type="file" id="cv-fichier" accept="image/*" hidden>
+          <input type="file" id="cv-photo-directe" accept="image/*" capture="environment" hidden>
+          <p class="cv-photo-note" data-i18n="cvPhotoNote">Depuis votre galerie, ou directement avec l'appareil photo. La photo reste dans votre navigateur.</p>
+        </div>
+        <div class="cv-cadre-choix">
+          <span class="cv-photo-titre" data-i18n="cvCadre">Cadre</span>
+          <div class="cv-photo-boutons" role="group" aria-label="Cadre">
+            <button type="button" class="bouton actif" id="cv-cadre-noir" data-i18n="cvCadreNoir">Cadre noir</button>
+            <button type="button" class="bouton" id="cv-sans-cadre" data-i18n="cvSansCadre">Sans cadre</button>
+          </div>
+        </div>
+        <button type="button" class="bouton" id="cv-retirer-photo" hidden data-i18n="cvRetirer">Retirer la photo</button>
+        <label><span data-i18n="cvTaille">Taille de l'œuvre</span>
+          <input type="range" id="cv-echelle" min="12" max="85" value="38">
+        </label>
+        <label><span data-i18n="cvLargeurMur">Largeur du mur photographié (cm, pour l'échelle)</span>
+          <input type="number" id="cv-largeur-mur" min="50" max="2000" step="10" value="300">
+        </label>
+        <p class="cv-echelle-note" id="cv-echelle-note" aria-live="polite"></p>
+        <p class="cv-aide" data-i18n="cvAide">Glissez l'œuvre sur la photo pour la placer, pincez à deux doigts pour la redimensionner. Sans photo, un mur neutre de démonstration est utilisé.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="footer-logo">OD<span>art</span></p>
+  <nav class="footer-nav">
+    <a href="index.html" data-i18n="navAccueil">Accueil</a>
+    <a href="oeuvres.html" data-i18n="navOeuvres">Œuvres</a>
+    <a href="chez-vous.html" data-i18n="navChezVous">Chez vous</a>
+    <a href="artiste.html" data-i18n="navArtiste">L'artiste</a>
+    <a href="galeries.html" data-i18n="navGaleries">Galeries</a>
+    <a href="sur-mesure.html" data-i18n="navSurMesure">Sur mesure</a>
+  </nav>
+  <p data-i18n="footerLigne">Pop art · Street art · Digital art · Mixed art — Toulon / Naples</p>
+  <p class="footer-mention" data-i18n="footerMention">Maquette en attente de validation de l'artiste — photos issues de son compte Instagram public.</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Œuvre agrandie">
+  <button class="lightbox-fermer" id="lightbox-fermer" type="button" aria-label="Fermer">&#215;</button>
+  <figure>
+    <img id="lightbox-image" src="" alt="">
+    <figcaption>
+      <span id="lightbox-titre"></span>
+      <a id="lightbox-lien" href="#" target="_blank" rel="noopener" hidden data-i18n="lbLien">Voir le post Instagram</a>
+    </figcaption>
+  </figure>
+</div>
+
+</body>
+</html>

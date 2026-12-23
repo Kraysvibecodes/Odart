@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Œuvres — ODart, artiste pop art à Toulon</title>
+<meta name="description" content="Catalogue des œuvres d'ODart : dix-neuf pièces numérotées, œuvres disponibles en galerie avec prix publics constatés sur Artsper, et ses séries Women of the World, Masters of the World, Money &amp; pop icons.">
+<link rel="canonical" href="https://odart.vercel.app/oeuvres.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0c2a47">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ODart">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Œuvres — ODart, artiste pop art à Toulon">
+<meta property="og:description" content="Catalogue des œuvres d'ODart : dix-neuf pièces numérotées, œuvres disponibles en galerie avec prix publics constatés sur Artsper, et ses séries Women of the World, Masters of the World, Money &amp; pop icons.">
+<meta property="og:url" content="https://odart.vercel.app/oeuvres.html">
+<meta property="og:image" content="https://studiotangerine.fr/cdn/shop/collections/LVpicsou_1200x1200.jpg?v=1634053111">
+<meta property="og:image:alt" content="Œuvre d'ODart présentée par la galerie Studio Tangerine">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Œuvres — ODart, artiste pop art à Toulon">
+<meta name="twitter:description" content="Catalogue des œuvres d'ODart : dix-neuf pièces numérotées, œuvres disponibles en galerie avec prix publics constatés sur Artsper, et ses séries Women of the World, Masters of the World, Money &amp; pop icons.">
+<meta name="twitter:image" content="https://studiotangerine.fr/cdn/shop/collections/LVpicsou_1200x1200.jpg?v=1634053111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="assets-hero.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+<div id="progression-lecture" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav-logo" href="index.html">OD<span>art</span></a>
+  <nav id="nav-menu">
+    <a href="index.html" data-i18n="navAccueil">Accueil</a>
+    <a href="oeuvres.html" data-i18n="navOeuvres" class="actif" aria-current="page">Œuvres</a>
+    <a href="chez-vous.html" data-i18n="navChezVous">Chez vous</a>
+    <a href="artiste.html" data-i18n="navArtiste">L'artiste</a>
+    <a href="galeries.html" data-i18n="navGaleries">Galeries</a>
+    <a href="sur-mesure.html" data-i18n="navSurMesure">Sur mesure</a>
+  </nav>
+  <div class="nav-actions">
+    <button type="button" id="bascule-langue" class="bascule-langue" aria-label="Switch language / Changer de langue">FR · <span>EN</span></button>
+    <button type="button" id="nav-burger" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="haut">
+
+  <section class="page-tete">
+    <div class="section-tete">
+      <p class="sur-titre" data-i18n="catSurTitre">Catalogue</p>
+      <h1 data-i18n="navOeuvres">Œuvres</h1>
+    </div>
+  </section>
+
+<!-- CATALOGUE -->
+  <section class="oeuvres" id="oeuvres">
+    <div class="section-tete">
+      <p class="sur-titre" data-i18n="catSurTitre">Catalogue</p>
+      <h2 data-i18n="catTitre">Œuvres choisies</h2>
+      <p class="section-intro" data-i18n="catIntro">Une sélection numérotée, façon cartels de galerie.
+      Les prix indiqués sont les prix publics constatés sur Artsper et chez les galeries partenaires ;
+      les pièces vendues sont signalées comme telles. Pour les autres, prix sur demande.</p>
+    </div>
+    <div class="filtres" id="filtres" role="group" aria-label="Filtrer les œuvres">
+      <button type="button" data-filtre="toutes" class="actif" data-i18n="fToutes">Toutes</button>
+      <button type="button" data-filtre="portraits" data-i18n="fPortraits">Portraits &amp; figures</button>
+      <button type="button" data-filtre="pop" data-i18n="fPop">Pop &amp; street</button>
+      <button type="button" data-filtre="editions" data-i18n="fEditions">Éditions limitées</button>
+      <button type="button" data-filtre="objets" data-i18n="fObjets">Objets &amp; déco</button>
+    </div>
+    <div class="filtres filtres-statut" id="filtres-statut" role="group" aria-label="Filtrer par disponibilité">
+      <span class="filtres-etiquette" data-i18n="fDispo">Disponibilité :</span>
+      <button type="button" data-statut="tous" class="actif" data-i18n="fTousStatuts">Tous statuts</button>
+      <button type="button" data-statut="artsper" data-i18n="statutArtsper">Disponible sur Artsper</button>
+      <button type="button" data-statut="edition" data-i18n="statutEdition">Édition limitée</button>
+      <button type="button" data-statut="demande" data-i18n="statutDemande">Disponibilité sur demande</button>
+      <button type="button" data-statut="vendue" data-i18n="statutVendue">Vendue</button>
+    </div>
+    <div class="catalogue" id="catalogue"></div>
+    <p class="catalogue-vide" id="catalogue-vide" hidden data-i18n="catVide">Aucune œuvre ne correspond à ces filtres.</p>
+  </section>
+
+<!-- PRIX PUBLICS / ŒUVRES DISPONIBLES -->
+  <section class="prix-publics" id="disponibles">
+    <div class="section-tete">
+      <p class="sur-titre" data-i18n="dispoSurTitre">Prix publics</p>
+      <h2 data-i18n="dispoTitre">Œuvres disponibles</h2>
+      <p class="section-intro" data-i18n="dispoIntro">Les œuvres proposées en galerie, avec leurs prix publics
+      constatés sur Artsper, Artalistic et chez les galeries partenaires. Cliquez sur la source
+      pour voir la fiche d'origine.</p>
+    </div>
+    <div class="filtres" id="filtres-prix" role="group" aria-label="Filtrer par disponibilité">
+      <button type="button" data-prix-filtre="toutes" class="actif" data-i18n="dispoToutes">Toutes</button>
+      <button type="button" data-prix-filtre="disponible" data-i18n="dispoDisponibles">Disponibles</button>
+      <button type="button" data-prix-filtre="vendue" data-i18n="dispoVendues">Vendues</button>
+    </div>
+    <div class="prix-grille" id="prix-grille"></div>
+    <p class="prix-note" data-i18n="dispoNote">Prix publics constatés en décembre 2026 sur Artsper et chez les
+    galeries partenaires (Studio Tangerine, Artalistic, ArtMajeur) ; ils sont susceptibles d'évoluer
+    et restent à confirmer auprès de l'artiste ou de la galerie avant toute acquisition.</p>
+  </section>
+
+<!-- SÉRIES -->
+  <section class="series" id="series">
+    <div class="section-tete section-tete-clair">
+      <p class="sur-titre" data-i18n="seriesSurTitre">Séries</p>
+      <h2 data-i18n="seriesTitre">Des mondes qui se répondent</h2>
+    </div>
+    <div class="series-grille">
+      <article class="serie">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/women-of-the-world" alt="Women of the World, portrait encadré" loading="lazy">
+        <h3>Women of the World</h3>
+        <p data-i18n="serie1">Des visages de femmes du monde entier, voilés de matière, de motifs et de
+        fragments d'ailleurs. La série la plus contemplative d'ODart.</p>
+      </article>
+      <article class="serie serie-decalee">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/masters-of-the-world" alt="Masters of the World, Scrooge sur fond d'or" loading="lazy">
+        <h3>Masters of the World</h3>
+        <p data-i18n="serie2">Scrooge en maître du monde, couronné d'or et d'ironie : une satire tendre
+        du luxe, de l'argent et de ceux qui le thésaurisent.</p>
+      </article>
+      <article class="serie">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="oeuvres/monopoly-street" alt="Monopoly Street, édition limitée" loading="lazy">
+        <h3>Money &amp; pop icons</h3>
+        <p data-i18n="serie3">Monopoly, Mickey, Donald, Basquiat, Warhol : les icônes de la pop culture
+        passées au tamis du street art et du billet de banque.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="footer-logo">OD<span>art</span></p>
+  <nav class="footer-nav">
+    <a href="index.html" data-i18n="navAccueil">Accueil</a>
+    <a href="oeuvres.html" data-i18n="navOeuvres">Œuvres</a>
+    <a href="chez-vous.html" data-i18n="navChezVous">Chez vous</a>
+    <a href="artiste.html" data-i18n="navArtiste">L'artiste</a>
+    <a href="galeries.html" data-i18n="navGaleries">Galeries</a>
+    <a href="sur-mesure.html" data-i18n="navSurMesure">Sur mesure</a>
+  </nav>
+  <p data-i18n="footerLigne">Pop art · Street art · Digital art · Mixed art — Toulon / Naples</p>
+  <p class="footer-mention" data-i18n="footerMention">Maquette en attente de validation de l'artiste — photos issues de son compte Instagram public.</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Œuvre agrandie">
+  <button class="lightbox-fermer" id="lightbox-fermer" type="button" aria-label="Fermer">&#215;</button>
+  <figure>
+    <img id="lightbox-image" src="" alt="">
+    <figcaption>
+      <span id="lightbox-titre"></span>
+      <a id="lightbox-lien" href="#" target="_blank" rel="noopener" hidden data-i18n="lbLien">Voir le post Instagram</a>
+    </figcaption>
+  </figure>
+</div>
+
+</body>
+</html>
